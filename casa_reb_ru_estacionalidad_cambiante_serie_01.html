@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASA REBÚRU — Estacionalidad Cambiante | Serie 01</title>
+    <meta name="description" content="Casa Reburu presenta Estacionalidad Cambiante: exploración de la identidad textil colombiana en piezas limitadas y numeradas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- ===================================================================== -->
+    <!-- TOKENS CSS ESTRICTOS: BLANCO (#FFFFFF), NEGRO (#0A0A0A) Y VINOTINTO   -->
+    <!-- (#6E1426 ÚNICAMENTE EN HOVER, PRESIONAR O ESTADOS ACTIVOS)             -->
+    <!-- ===================================================================== -->
+    <style>
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #0A0A0A;
+            --color-wine: #6E1426;
+            --color-studio: #F5F4F0;
+            --color-disabled-bg: #E5E5E5;
+            --color-disabled-text: #595959;
+
+            --font-editorial: 'Cormorant Garamond', Georgia, serif;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            font-family: var(--font-ui);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-editorial {
+            font-family: var(--font-editorial);
+        }
+
+        .font-mono-tech {
+            font-family: var(--font-mono);
+        }
+
+        /* =================================================================== */
+        /* BOTONES: ROJO VINOTINTO (#6E1426) SOLO EN HOVER, ACTIVE O SELECTED  */
+        /* =================================================================== */
+        .btn-primary {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            border: 1px solid var(--color-black);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-primary:hover:not(:disabled),
+        .btn-primary:active:not(:disabled),
+        .btn-primary.is-active {
+            background-color: var(--color-wine);
+            color: var(--color-white);
+            border-color: var(--color-wine);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            border: 1px solid var(--color-black);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-secondary:hover:not(:disabled),
+        .btn-secondary:active:not(:disabled),
+        .btn-secondary.is-active {
+            background-color: var(--color-wine);
+            color: var(--color-white);
+            border-color: var(--color-wine);
+        }
+
+        .btn-inverse {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            border: 1px solid var(--color-white);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-inverse:hover:not(:disabled),
+        .btn-inverse:active:not(:disabled),
+        .btn-inverse.is-active {
+            background-color: var(--color-wine);
+            color: var(--color-white);
+            border-color: var(--color-wine);
+        }
+
+        /* Botones limpios sin recuadro/borde (flechas, números, hamburguesa, giro) */
+        .btn-frameless {
+            background-color: transparent;
+            color: var(--color-black);
+            border: none;
+            transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-frameless:hover:not(:disabled),
+        .btn-frameless:active:not(:disabled),
+        .btn-frameless.is-active {
+            color: var(--color-wine);
+            background-color: transparent;
+        }
+
+        .btn-frameless-light {
+            background-color: transparent;
+            color: var(--color-white);
+            border: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-frameless-light:hover:not(:disabled),
+        .btn-frameless-light:active:not(:disabled),
+        .btn-frameless-light.is-active {
+            color: var(--color-wine);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        button:disabled {
+            background-color: var(--color-disabled-bg) !important;
+            color: var(--color-disabled-text) !important;
+            border-color: #CCCCCC !important;
+            cursor: not-allowed !important;
+        }
+
+        /* Foco visible accesible: anillo vinotinto con borde negro */
+        button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+            outline: 3px solid var(--color-wine);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 5px var(--color-black);
+        }
+
+        /* =================================================================== */
+        /* HOTSPOTS SUTILES (10px, VINOTINTO SOLO AL PRESIONAR / HOVER)        */
+        /* =================================================================== */
+        .hotspot-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background-color: var(--color-black);
+            border: 2px solid var(--color-white);
+            box-shadow: 0 0 0 2px var(--color-black);
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 20;
+            padding: 0;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .hotspot-dot::after {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 9999px;
+        }
+        .hotspot-dot:hover,
+        .hotspot-dot:active,
+        .hotspot-dot.is-highlighted {
+            background-color: var(--color-wine);
+            border-color: var(--color-white);
+            box-shadow: 0 0 0 2px var(--color-wine);
+            transform: translate(-50%, -50%) scale(1.35);
+        }
+
+        /* =================================================================== */
+        /* FUNDIDO SUAVE FRENTE / ESPALDA AL PASAR EL CURSOR                   */
+        /* =================================================================== */
+        .look-card-back {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .look-card-wrapper:hover .look-card-back,
+        .look-card-wrapper.show-back .look-card-back {
+            opacity: 1;
+        }
+
+        /* =================================================================== */
+        /* RUEDA CROMÁTICA ORBITAL (COLORIMETRÍA)                              */
+        /* =================================================================== */
+        .chromatic-wheel-ring {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =================================================================== */
+        /* CHARMS: IMAGEN LIMPIA + OVERLAY DE MATERIALES AL PASAR EL CURSOR    */
+        /* =================================================================== */
+        .charm-hover-panel {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .charm-card-clean:hover .charm-hover-panel,
+        .charm-card-clean:focus-within .charm-hover-panel,
+        .charm-card-clean.is-revealed .charm-hover-panel {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- CABECERA MINIMALISTA CENTRADA (SIN <a href="#"> QUE SALTEN ARRIBA)    -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white border-b border-black">
+        <!-- Franja superior con slogan y botón "+ Vincular fotos locales" -->
+        <div class="bg-[#0A0A0A] text-white text-[10px] sm:text-[11px] tracking-[0.18em] uppercase py-1.5 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono-tech">
+                DROP 01: ESTACIONALIDAD CAMBIANTE · SERIE 01 NUMERADA
+            </span>
+            <div class="flex items-center gap-3">
+                <label for="local-folder-uploader"
+                    class="btn-inverse px-2.5 py-0.5 text-[10px] tracking-[0.14em] uppercase font-bold select-none">
+                    + Vincular fotos locales (<span id="uploaded-photos-count">0</span>)
+                </label>
+                <input type="file" id="local-folder-uploader" accept="image/*" multiple class="hidden" onchange="handleLocalPhotosUpload(event)">
+            </div>
+        </div>
+
+        <!-- Barra principal centrada -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 grid grid-cols-3 items-center bg-white">
+            <!-- Izquierda: Botones puros (sin href="#") -->
+            <div class="flex items-center">
+                <nav aria-label="Navegación principal" class="hidden lg:flex items-center space-x-6 text-[11px] tracking-[0.16em] uppercase font-medium">
+                    <button type="button" onclick="navigateToSection('coleccion-anchor')" class="bg-transparent border-0 p-0 text-[#0A0A0A] hover:text-[#6E1426] uppercase tracking-[0.16em] font-medium cursor-pointer transition-colors">
+                        Colección
+                    </button>
+                    <button type="button" onclick="navigateToSection('materiales-anchor')" class="bg-transparent border-0 p-0 text-[#0A0A0A] hover:text-[#6E1426] uppercase tracking-[0.16em] font-medium cursor-pointer transition-colors">
+                        Historia de materiales
+                    </button>
+                    <button type="button" onclick="navigateToView('colorimetria')" class="btn-primary px-3 py-1.5 font-semibold uppercase tracking-[0.16em]">
+                        Test de colorimetría
+                    </button>
+                </nav>
+
+                <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer"
+                    class="lg:hidden btn-frameless p-2" aria-label="Abrir menú">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Centro: Monograma Oficial CR + CASA REBÚRU -->
+            <div class="flex justify-center">
+                <button type="button" onclick="navigateToView('home')" class="bg-transparent border-0 p-0 flex items-center gap-2.5 group cursor-pointer" aria-label="Inicio Casa Reburú">
+                    <svg class="w-8 h-8 sm:w-9 sm:h-9 text-[#0A0A0A] group-hover:text-[#6E1426] transition-colors shrink-0" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                        <path d="M72 22C65 14 54 10 42 10C22 10 8 24 8 43C8 62 22 76 42 76C54 76 64 71 71 63" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                        <path d="M72 10V25" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                        <path d="M32 37H64C76 37 84 44 84 54C84 64 76 70 64 70H46" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                        <path d="M42 37V90" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                        <path d="M31 90H53" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                        <path d="M62 70L84 90H93" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                    </svg>
+                    <span class="font-editorial text-lg sm:text-2xl tracking-[0.26em] font-semibold leading-none text-[#0A0A0A] group-hover:text-[#6E1426] transition-colors whitespace-nowrap">
+                        CASA REBÚRU
+                    </span>
+                </button>
+            </div>
+
+            <!-- Derecha: Bolsa con contador -->
+            <div class="flex justify-end items-center">
+                <button type="button" onclick="openCartDrawer()" class="btn-secondary px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase font-semibold flex items-center gap-2" aria-label="Abrir bolsa">
+                    <span class="hidden sm:inline">Bolsa</span>
+                    <span class="sm:hidden">Carrito</span>
+                    <span id="header-cart-badge" class="font-mono-tech bg-[#0A0A0A] text-white px-1.5 py-0.2 text-[11px] font-bold">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-t border-black px-6 py-6 space-y-4">
+            <button type="button" onclick="closeMobileMenu(); navigateToSection('coleccion-anchor')" class="w-full text-left bg-transparent border-0 border-b border-black/15 py-2 text-xs tracking-[0.2em] uppercase font-semibold cursor-pointer">
+                Colección (6 Looks / 12 Piezas)
+            </button>
+            <button type="button" onclick="closeMobileMenu(); navigateToSection('materiales-anchor')" class="w-full text-left bg-transparent border-0 border-b border-black/15 py-2 text-xs tracking-[0.2em] uppercase font-semibold cursor-pointer">
+                Charms & Historia de materiales
+            </button>
+            <button type="button" onclick="closeMobileMenu(); navigateToView('colorimetria')" class="btn-primary w-full text-center py-3 px-4 text-xs tracking-[0.2em] uppercase font-semibold">
+                Test de colorimetría
+            </button>
+        </div>
+    </header>
+
+    <!-- Aviso flotante discreto ("Agregado" / "Próximamente") -->
+    <div id="toast-notification" role="status" aria-live="polite"
+        class="fixed bottom-6 right-6 z-50 hidden bg-[#0A0A0A] text-white border border-black px-5 py-3 shadow-xl font-mono-tech text-xs tracking-[0.18em] uppercase">
+        Agregado
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS                                        -->
+    <!-- ===================================================================== -->
+    <main id="app-root" class="min-h-screen"></main>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER LATERAL DEL CARRITO DE COMPRAS                                 -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/55" onclick="closeCartDrawer()">
+        <aside id="cart-drawer-panel" role="dialog" aria-modal="true" aria-label="Bolsa de compras"
+            onclick="event.stopPropagation()"
+            class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-black flex flex-col justify-between shadow-2xl">
+            <div class="p-6 border-b border-black flex items-center justify-between">
+                <div>
+                    <p class="font-mono-tech text-[10px] tracking-[0.22em] uppercase">SERIE 01 — SELECCIÓN</p>
+                    <h2 class="font-editorial text-2xl font-semibold text-[#0A0A0A]">Tu Bolsa</h2>
+                </div>
+                <button type="button" onclick="closeCartDrawer()" class="btn-secondary px-3 py-1.5 font-mono-tech text-xs uppercase">
+                    Cerrar
+                </button>
+            </div>
+
+            <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+
+            <div class="p-6 border-t border-black bg-[#F5F4F0] space-y-4">
+                <div class="flex items-center justify-between font-mono-tech text-sm">
+                    <span class="uppercase tracking-wider">Subtotal estimado</span>
+                    <strong id="cart-subtotal-amount">$0 COP</strong>
+                </div>
+                <p class="text-[11px] text-[#0A0A0A] leading-relaxed">
+                    Piezas limitadas y numeradas de la Serie 01. Incluye charm coleccionable con tarjeta trasera.
+                </p>
+                <button type="button" id="checkout-btn" onclick="iniciarCheckout()"
+                    class="btn-primary w-full py-3.5 text-xs tracking-[0.22em] uppercase font-semibold">
+                    Finalizar compra
+                </button>
+                <p id="checkout-status-msg" class="hidden text-center font-mono-tech text-xs text-[#6E1426] font-bold uppercase tracking-widest"></p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER LATERAL DE HISTORIA DE MATERIALES Y OFICIOS (HOTSPOTS)         -->
+    <!-- ===================================================================== -->
+    <div id="hotspot-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/55" onclick="closeHotspotDrawer()">
+        <aside id="hotspot-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="hotspot-drawer-title"
+            onclick="event.stopPropagation()"
+            class="fixed top-0 right-0 h-full w-full max-w-lg bg-white border-l border-black flex flex-col justify-between shadow-2xl">
+            <div class="p-6 sm:p-8 border-b border-black flex items-start justify-between gap-4">
+                <div>
+                    <span id="hotspot-drawer-code" class="inline-block bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-0.5 text-[10px] tracking-[0.22em] uppercase mb-2">
+                        MATERIAL 01
+                    </span>
+                    <h2 id="hotspot-drawer-title" class="font-editorial text-3xl font-semibold text-[#0A0A0A] leading-tight">
+                        Denim: El tiempo en la tela
+                    </h2>
+                </div>
+                <button type="button" onclick="closeHotspotDrawer()" class="btn-secondary px-3 py-1.5 font-mono-tech text-xs uppercase shrink-0">
+                    Cerrar
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 flex-1 overflow-y-auto space-y-6">
+                <p id="hotspot-drawer-body" class="text-sm sm:text-base leading-relaxed text-[#0A0A0A]"></p>
+
+                <div class="border border-black bg-[#F5F4F0] p-4 space-y-1.5">
+                    <p class="font-mono-tech text-[10px] uppercase tracking-[0.2em] font-bold">Del taller a tus manos</p>
+                    <p id="hotspot-drawer-process" class="text-xs leading-relaxed text-[#0A0A0A]"></p>
+                </div>
+
+                <div class="border-t border-black/15 pt-4">
+                    <p class="text-[11px] text-[#0A0A0A]/80 leading-relaxed">
+                        Las técnicas artesanales se presentan como referentes culturales documentados. No se atribuye a las prendas una procedencia artesanal, indígena o regional que no haya sido comprobada mediante sus materiales y procesos reales.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-black bg-white flex items-center justify-between gap-3">
+                <button type="button" onclick="closeHotspotDrawer(); navigateToSection('materiales-anchor')"
+                    class="btn-secondary w-full py-3 text-xs tracking-[0.18em] uppercase font-semibold">
+                    Ver todos los materiales y composiciones
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA OFICIAL (INSTAGRAM + CORREO casareburu@gmail.com)       -->
+    <!-- ===================================================================== -->
+    <footer class="bg-[#0A0A0A] text-white border-t border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/20">
+                <div class="md:col-span-6 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-10 h-10 text-white" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                            <path d="M72 22C65 14 54 10 42 10C22 10 8 24 8 43C8 62 22 76 42 76C54 76 64 71 71 63" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                            <path d="M72 10V25" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                            <path d="M32 37H64C76 37 84 44 84 54C84 64 76 70 64 70H46" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                            <path d="M42 37V90" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                            <path d="M31 90H53" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                            <path d="M62 70L84 90H93" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+                        </svg>
+                        <span class="font-editorial text-2xl sm:text-3xl tracking-[0.28em] font-semibold text-white">
+                            CASA REBÚRU
+                        </span>
+                    </div>
+                    <p class="font-editorial italic text-2xl sm:text-3xl text-white max-w-md leading-snug">
+                        «Lo que heredamos también puede convertirse en algo que todavía no existe».
+                    </p>
+                    <p class="text-xs text-white/80 max-w-md leading-relaxed">
+                        Reburú, como se te dé la gana — “hoy somos: bohemias, rockstars, urbanas e imperfectas pero más Colombianas que nunca”.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3 text-xs tracking-[0.2em] uppercase">
+                    <p class="font-mono-tech text-white font-bold mb-4">Navegación</p>
+                    <ul class="space-y-3">
+                        <li><button type="button" onclick="navigateToSection('coleccion-anchor')" class="bg-transparent border-0 p-0 text-white hover:text-[#6E1426] hover:bg-white hover:px-1.5 transition-all uppercase tracking-[0.2em] cursor-pointer">Colección Serie 01</button></li>
+                        <li><button type="button" onclick="navigateToSection('materiales-anchor')" class="bg-transparent border-0 p-0 text-white hover:text-[#6E1426] hover:bg-white hover:px-1.5 transition-all uppercase tracking-[0.2em] cursor-pointer">Charms & Materiales</button></li>
+                        <li><button type="button" onclick="navigateToView('colorimetria')" class="bg-transparent border-0 p-0 text-white hover:text-[#6E1426] hover:bg-white hover:px-1.5 transition-all uppercase tracking-[0.2em] cursor-pointer">Test de colorimetría</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3 space-y-3 text-xs tracking-[0.2em] uppercase">
+                    <p class="font-mono-tech text-white font-bold mb-4">Redes & Contacto</p>
+                    <ul id="footer-social-list" class="space-y-3"></ul>
+                    <div class="pt-3 text-[11px] normal-case tracking-normal text-white/90 space-y-1.5">
+                        <p>
+                            Correo: <a href="mailto:casareburu@gmail.com" class="underline underline-offset-4 text-white hover:bg-[#6E1426] px-1 py-0.5 transition-colors font-mono-tech">casareburu@gmail.com</a>
+                        </p>
+                        <p class="text-white/75">Bogotá, Colombia</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-white/80">
+                <p class="max-w-3xl leading-relaxed">
+                    Las técnicas artesanales se presentan como referentes culturales documentados. No se atribuye a las prendas una procedencia artesanal, indígena o regional que no haya sido comprobada mediante sus materiales y procesos reales.
+                </p>
+                <p class="font-mono-tech uppercase tracking-[0.2em] shrink-0 text-white">
+                    © 2026 CASA REBÚRU
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA COMPLETA: CATÁLOGO, CARRUSELES, COLORIMETRÍA Y CARRITO         -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =====================================================================
+           1. CONFIGURACIÓN GENERAL Y TEXTOS LITERALES
+           ===================================================================== */
+        const SERIE_CONFIG = {
+            nombreMarca: 'CASA REBÚRU',
+            drop: 'ESTACIONALIDAD CAMBIANTE',
+            serie: 'Serie 01',
+            moneda: 'COP',
+            tallasDisponibles: ['XS', 'S', 'M', 'L']
+        };
+
+        const REDES_CONFIG = [
+            { nombre: 'Instagram (@casareburu)', href: 'https://instagram.com/casareburu' },
+            { nombre: 'TikTok (@casareburu)', href: 'https://tiktok.com/@casareburu' }
+        ];
+
+        let appNavState = {
+            activeView: 'home', // 'home' | 'look' | 'colorimetria'
+            selectedLookId: 'entretrama'
+        };
+
+        function iniciarCheckout() {
+            const msgEl = document.getElementById('checkout-status-msg');
+            if (msgEl) {
+                msgEl.textContent = 'Próximamente — Pasarela en integración';
+                msgEl.classList.remove('hidden');
+            }
+            showToast('Próximamente');
+        }
+
+        const TEXTOS_CONFIG = {
+            frasePrincipal: '«Lo que heredamos también puede convertirse en algo que todavía no existe».',
+            presentacionDrop: 'Casa Reburu presenta Estacionalidad Cambiante como una exploración de la identidad que evoluciona con el tiempo. La colección conecta saberes textiles, materiales y técnicas que han pasado de generación en generación con nuevas formas de vestir y construir. No busca reproducir el pasado, sino reinterpretarlo. Cada tejido, intervención y fragmento se convierte en una manera de conservar la memoria mientras se transforma en algo nuevo.',
+            copyProceso: 'Ya se las mostramos. Ahora les contamos toda la berraquera que fue hacerla.',
+            copyCharmTarjeta: 'Pequeña referencia de la colección',
+            sloganMarca: 'Reburú, como se te dé la gana — “hoy somos: bohemias, rockstars, urbanas e imperfectas pero más Colombianas que nunca”.',
+            interludios: [
+                '«Lo que permanece también puede transformarse».',
+                '«No heredamos formas, heredamos maneras de crear».',
+                '«Entre lo que fuimos y lo que somos, existe un lugar propio».',
+                '«El tiempo pasa. Las formas cambian. La identidad permanece en movimiento».',
+                '«Hecho de historias que todavía no terminan».'
+            ],
+            reglaTrazabilidad: 'Las técnicas artesanales se presentan como referentes culturales documentados. No se atribuye a las prendas una procedencia artesanal, indígena o regional que no haya sido comprobada mediante sus materiales y procesos reales.',
+            avisoComposicion: 'Composiciones objetivo de selección de materiales. Se confirmarán con las fichas técnicas de los proveedores.',
+            tablaMateriales: [
+                { material: 'Denim', composicion: '100% algodón (12,5 oz)', aplicacion: 'Jeans, shorts y chaquetas' },
+                { material: 'Malla', composicion: '92% poliéster / 8% elastano', aplicacion: 'Top de malla' },
+                { material: 'Hilo de crochet', composicion: '100% algodón', aplicacion: 'Corset y top tejido' },
+                { material: 'Encaje', composicion: '70% algodón / 30% poliamida', aplicacion: 'Chaqueta y blusa' },
+                { material: 'Forro', composicion: '100% viscosa', aplicacion: 'Prendas estructuradas' },
+                { material: 'Cuero sintético', composicion: 'Base textil de poliéster con recubrimiento de poliuretano (PU)', aplicacion: 'Entramados y flecos' },
+                { material: 'Charm', composicion: 'Aleación metálica con acabado dorado', aplicacion: 'Accesorios y detalles' }
+            ]
+        };
+
+        /* =====================================================================
+           2. GESTOR DE IMÁGENES (RUTAS GITHUB PAGES EN .PNG + CARGA LOCAL)
+           ===================================================================== */
+        const DEFAULT_IMAGE_PATHS = {
+            'look-01-frente': './lookbook/look-01-frente.png',
+            'look-01-espalda': './lookbook/look-01-espalda.png',
+            'look-02-frente': './lookbook/look-02-frente.png',
+            'look-02-espalda': './lookbook/look-02-espalda.png',
+            'look-03-frente': './lookbook/look-03-frente.png',
+            'look-03-espalda': './lookbook/look-03-espalda.png',
+            'look-04-frente': './lookbook/look-04-frente.png',
+            'look-04-espalda': './lookbook/look-04-espalda.png',
+            'look-05-frente': './lookbook/look-05-frente.png',
+            'look-05-espalda': './lookbook/look-05-espalda.png',
+            'look-06-frente': './lookbook/look-06-frente.png',
+            'look-06-espalda': './lookbook/look-06-espalda.png',
+            'book-01': './lookbook/book-01.png',
+            'book-02': './lookbook/book-02.png',
+            'book-04': './lookbook/book-04.png',
+            'book-06': './lookbook/book-06.png',
+            'book-07': './lookbook/book-07.png',
+            'book-09': './lookbook/book-09.png',
+            'book-10': './lookbook/book-10.png',
+            'charm-01': './lookbook/charm-01.png',
+            'charm-02': './lookbook/charm-02.png',
+            'charm-03': './lookbook/charm-03.png',
+            'charm-04': './lookbook/charm-04.png'
+        };
+
+        const uploadedObjectUrls = {};
+
+        function getImageSrc(slotKey) {
+            return uploadedObjectUrls[slotKey] || DEFAULT_IMAGE_PATHS[slotKey] || '';
+        }
+
+        function handleImageFallback(imgEl, slotKey) {
+            // Si el archivo .png no existe en GitHub Pages, intenta automáticamente .jpg antes de mostrar la ficha técnica
+            if (!imgEl.dataset.triedJpg && imgEl.src && imgEl.src.toLowerCase().endsWith('.png')) {
+                imgEl.dataset.triedJpg = 'true';
+                imgEl.src = `./lookbook/${slotKey}.jpg`;
+                return;
+            }
+            imgEl.onerror = null;
+            const label = slotKey.toUpperCase().replace(/-/g, ' ');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+                <rect width="800" height="1000" fill="#F5F4F0"/>
+                <rect x="28" y="28" width="744" height="944" fill="none" stroke="#0A0A0A" stroke-width="2"/>
+                <text x="400" y="450" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#0A0A0A">CASA REBÚRU</text>
+                <text x="400" y="495" text-anchor="middle" font-family="monospace" font-size="18" fill="#0A0A0A">${label}</text>
+                <text x="400" y="545" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#525252">Pulsa "+ Vincular fotos locales" arriba para cargar tus fotos</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function handleLocalPhotosUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            let matched = 0;
+            files.forEach((file) => {
+                const name = file.name.toLowerCase();
+                const url = URL.createObjectURL(file);
+
+                for (let i = 1; i <= 6; i++) {
+                    const num = `0${i}`;
+                    if (name.includes(num) && (name.includes('frente') || name.includes('front'))) {
+                        uploadedObjectUrls[`look-${num}-frente`] = url;
+                        matched++;
+                    }
+                    if (name.includes(num) && (name.includes('espalda') || name.includes('back'))) {
+                        uploadedObjectUrls[`look-${num}-espalda`] = url;
+                        matched++;
+                    }
+                }
+
+                if (name.includes('charm')) {
+                    if (name.includes('01') || name.includes('tierra') || name.includes('03')) { uploadedObjectUrls['charm-01'] = url; matched++; }
+                    else if (name.includes('02') || name.includes('fiesta') || name.includes('vino') || name.includes('sofa') || name.includes('05')) { uploadedObjectUrls['charm-02'] = url; matched++; }
+                    else if (name.includes('03') || name.includes('jungla') || name.includes('hoja') || name.includes('08')) { uploadedObjectUrls['charm-03'] = url; matched++; }
+                    else if (name.includes('04') || name.includes('platano') || name.includes('plátano') || name.includes('banano')) { uploadedObjectUrls['charm-04'] = url; matched++; }
+                }
+
+                if (name.includes('book') || name.includes('tierra') || name.includes('jungla') || name.includes('playa') || name.includes('fiesta') || name.includes('glitter') || name.includes('sofa') || name.includes('alfombra') || name.includes('close')) {
+                    if (name.includes('01') || (name.includes('glitter') && name.includes('v2'))) { uploadedObjectUrls['book-01'] = url; matched++; }
+                    else if (name.includes('02') || name.includes('glitter')) { uploadedObjectUrls['book-02'] = url; matched++; }
+                    else if (name.includes('04') || name.includes('sofa') || name.includes('alfombra')) { uploadedObjectUrls['book-04'] = url; matched++; }
+                    else if (name.includes('06') || (name.includes('jungla') && !name.includes('07'))) { uploadedObjectUrls['book-06'] = url; matched++; }
+                    else if (name.includes('07')) { uploadedObjectUrls['book-07'] = url; matched++; }
+                    else if (name.includes('09') || (name.includes('playa') && !name.includes('10'))) { uploadedObjectUrls['book-09'] = url; matched++; }
+                    else if (name.includes('10') || name.includes('close')) { uploadedObjectUrls['book-10'] = url; matched++; }
+                }
+            });
+
+            if (matched === 0) {
+                const orderedKeys = Object.keys(DEFAULT_IMAGE_PATHS);
+                files.forEach((file, idx) => {
+                    if (orderedKeys[idx]) {
+                        uploadedObjectUrls[orderedKeys[idx]] = URL.createObjectURL(file);
+                        matched++;
+                    }
+                });
+            }
+
+            const countEl = document.getElementById('uploaded-photos-count');
+            if (countEl) countEl.textContent = String(Object.keys(uploadedObjectUrls).length);
+
+            showToast(`${matched} fotos vinculadas`);
+            handleRoute();
+        }
+
+        /* =====================================================================
+           3. HERO CARRUSEL AUTOMÁTICO (3.5s) + FLECHAS + TODAS LAS ESCENAS DEL BOOK
+           ===================================================================== */
+        const HERO_BOOK_SCENES = [
+            {
+                id: '01',
+                slotKey: 'book-01',
+                escena: '01 / 07 — BOOK TIERRA ROJA · LOOK 06 VETA',
+                copyPrincipal: TEXTOS_CONFIG.frasePrincipal,
+                copySecundario: TEXTOS_CONFIG.copyProceso,
+                pieBadge: 'Serie 01 — Piezas limitadas y numeradas'
+            },
+            {
+                id: '02',
+                slotKey: 'book-02',
+                escena: '02 / 07 — BOOK TIERRA ROJA CENITAL · DETALLE TEJIDO',
+                copyPrincipal: TEXTOS_CONFIG.interludios[0],
+                copySecundario: TEXTOS_CONFIG.copyProceso,
+                pieBadge: 'Crochet manual y denim índigo de 12,5 oz'
+            },
+            {
+                id: '03',
+                slotKey: 'book-04',
+                escena: '03 / 07 — BOOK SOFÁ & ALFOMBRA · REBURÚ',
+                copyPrincipal: TEXTOS_CONFIG.sloganMarca,
+                copySecundario: TEXTOS_CONFIG.interludios[1],
+                pieBadge: 'Estacionalidad Cambiante — Drop 01'
+            },
+            {
+                id: '04',
+                slotKey: 'book-06',
+                escena: '04 / 07 — BOOK JUNGLA & JENGIBRE ROJO · LOOK 05 DESFASE',
+                copyPrincipal: TEXTOS_CONFIG.interludios[2],
+                copySecundario: TEXTOS_CONFIG.copyProceso,
+                pieBadge: 'Denim deconstruido, tejidos manuales y metal dorado'
+            },
+            {
+                id: '05',
+                slotKey: 'book-07',
+                escena: '05 / 07 — BOOK RETRATO CHAQUETA · LOOK 05 DESFASE',
+                copyPrincipal: TEXTOS_CONFIG.interludios[3],
+                copySecundario: TEXTOS_CONFIG.frasePrincipal,
+                pieBadge: '100% diseños originales, limitados y numerados'
+            },
+            {
+                id: '06',
+                slotKey: 'book-09',
+                escena: '06 / 07 — BOOK PLAYA & PLÁTANOS · LOOK 03 VIVENCIA',
+                copyPrincipal: TEXTOS_CONFIG.interludios[4],
+                copySecundario: `Charm coleccionable: «${TEXTOS_CONFIG.copyCharmTarjeta}»`,
+                pieBadge: 'Corset de patchwork en tonos terracota y crochet crudo'
+            },
+            {
+                id: '07',
+                slotKey: 'book-10',
+                escena: '07 / 07 — BOOK CLOSE-UP CORSET · LOOK 03 VIVENCIA',
+                copyPrincipal: TEXTOS_CONFIG.frasePrincipal,
+                copySecundario: TEXTOS_CONFIG.copyProceso,
+                pieBadge: 'Hecho de historias que todavía no terminan'
+            }
+        ];
+
+        let heroSceneIndex = 0;
+        let heroAutoInterval = null;
+
+        function startHeroCarouselTimer() {
+            stopHeroCarouselTimer();
+            heroAutoInterval = setInterval(() => {
+                if (appNavState.activeView === 'home') {
+                    heroSceneIndex = (heroSceneIndex + 1) % HERO_BOOK_SCENES.length;
+                    updateHeroSlideDOM();
+                }
+            }, 3500);
+        }
+
+        function stopHeroCarouselTimer() {
+            if (heroAutoInterval) {
+                clearInterval(heroAutoInterval);
+                heroAutoInterval = null;
+            }
+        }
+
+        function updateHeroSlideDOM() {
+            const scene = HERO_BOOK_SCENES[heroSceneIndex];
+            const img = document.getElementById('hero-slide-img');
+            const escenaEl = document.getElementById('hero-slide-escena');
+            const copy1El = document.getElementById('hero-slide-copy1');
+            const copy2El = document.getElementById('hero-slide-copy2');
+            const badgeEl = document.getElementById('hero-slide-badge');
+
+            if (img) {
+                img.src = getImageSrc(scene.slotKey);
+                img.alt = scene.escena;
+            }
+            if (escenaEl) escenaEl.textContent = scene.escena;
+            if (copy1El) copy1El.textContent = scene.copyPrincipal;
+            if (copy2El) copy2El.textContent = scene.copySecundario;
+            if (badgeEl) badgeEl.textContent = scene.pieBadge;
+
+            document.querySelectorAll('.hero-dot-btn').forEach((btn, idx) => {
+                btn.classList.toggle('is-active', idx === heroSceneIndex);
+            });
+        }
+
+        function setHeroScene(idx) {
+            heroSceneIndex = idx;
+            updateHeroSlideDOM();
+            startHeroCarouselTimer();
+        }
+
+        function stepHeroScene(delta) {
+            heroSceneIndex = (heroSceneIndex + delta + HERO_BOOK_SCENES.length) % HERO_BOOK_SCENES.length;
+            updateHeroSlideDOM();
+            startHeroCarouselTimer();
+        }
+
+        /* =====================================================================
+           4. CATÁLOGO OFICIAL (6 LOOKS / 12 PIEZAS + GALERÍA COMPLETA POR LOOK)
+           ===================================================================== */
+        const CATALOGO_PIEZAS = [
+            {
+                id: 'pieza-01', numeroPieza: '01', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'entretrama', lookNombre: 'Look 01 — Entretrama',
+                nombre: 'Top de malla cruzada negra',
+                descripcion: 'Top de malla cruzada negra, con transparencias y construcción envolvente.',
+                composicion: '92% poliéster / 8% elastano · Forro 100% viscosa',
+                cuidado: 'Lavar a mano en agua fría. Secar a la sombra. No usar blanqueador.',
+                precio: 420000,
+                colores: [{ nombre: 'negro', hex: '#1A1A1A' }],
+                tipo: 'top', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-02', numeroPieza: '02', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'entretrama', lookNombre: 'Look 01 — Entretrama',
+                nombre: 'Jean azul lavado con pretina rosa',
+                descripcion: 'Jean azul lavado con pretina rosa y charm metálico dorado.',
+                composicion: '100% algodón (Denim 12,5 oz) · Charm aleación metálica acabado dorado',
+                cuidado: 'Retirar el charm metálico antes de lavar. Lavar al revés con agua fría.',
+                precio: 750000,
+                colores: [
+                    { nombre: 'azul lavado', hex: '#8FA5BA' },
+                    { nombre: 'rosa', hex: '#E8A6C0' },
+                    { nombre: 'dorado', hex: '#C9A24A' }
+                ],
+                tipo: 'jean', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-03', numeroPieza: '03', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'moroa', lookNombre: 'Look 02 — Moroa',
+                nombre: 'Chaqueta denim con encaje beige',
+                descripcion: 'Chaqueta denim con aplicaciones de encaje beige y detalles artesanales.',
+                composicion: 'Denim 100% algodón · Encaje 70% algodón / 30% poliamida',
+                cuidado: 'Limpieza delicada en seco o lavado manual suave sin retorcer el encaje.',
+                precio: 820000,
+                colores: [
+                    { nombre: 'azul denim', hex: '#7E98B0' },
+                    { nombre: 'encaje beige', hex: '#D9C3A8' },
+                    { nombre: 'detalle burdeos', hex: '#7A1F2B' }
+                ],
+                tipo: 'chaqueta', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-04', numeroPieza: '04', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'moroa', lookNombre: 'Look 02 — Moroa',
+                nombre: 'Jean con entramado de cuero y flecos cafés',
+                descripcion: 'Jean con entramado de cuero y flecos cafés, con intervención manual en los laterales.',
+                composicion: 'Denim 100% algodón · Entramado cuero sintético PU flexible',
+                cuidado: 'Limpiar entramado con paño húmedo. No sumergir ni planchar sobre los flecos.',
+                precio: 800000,
+                colores: [
+                    { nombre: 'azul lavado', hex: '#8AA3BC' },
+                    { nombre: 'bordado rojo', hex: '#8E2A2A' },
+                    { nombre: 'pretina burdeos', hex: '#6B1F22' },
+                    { nombre: 'cuero y flecos café/caramelo', hex: '#A8662F' }
+                ],
+                tipo: 'jean', grupoDiseno: 'jean-entramado-cuero', tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-05', numeroPieza: '05', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'vivencia', lookNombre: 'Look 03 — Vivencia',
+                nombre: 'Corset de patchwork en tonos terracota',
+                descripcion: 'Corset de patchwork en tonos terracota, con aplicaciones de crochet y construcción textil por fragmentos.',
+                composicion: '100% algodón · Crochet 100% algodón · Forro 100% viscosa',
+                cuidado: 'Lavar a mano en frío. Secar en plano para conservar la estructura del patchwork.',
+                precio: 540000,
+                colores: [
+                    { nombre: 'terracota', hex: '#B5532F' },
+                    { nombre: 'rosa palo', hex: '#C47A76' },
+                    { nombre: 'naranja quemado', hex: '#C46A2B' },
+                    { nombre: 'crochet crudo', hex: '#E6D5B8' }
+                ],
+                tipo: 'corset', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-06', numeroPieza: '06', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'vivencia', lookNombre: 'Look 03 — Vivencia',
+                nombre: 'Short denim negro deshilachado',
+                descripcion: 'Short denim negro con terminaciones deshilachadas.',
+                composicion: 'Denim 100% algodón (12,5 oz)',
+                cuidado: 'Lavar al revés en ciclo delicado con agua fría.',
+                precio: 520000,
+                colores: [
+                    { nombre: 'negro', hex: '#2B2A26' },
+                    { nombre: 'beige blanqueado', hex: '#B9AA8C' }
+                ],
+                tipo: 'short', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-07', numeroPieza: '07', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'orilla', lookNombre: 'Look 04 — Orilla',
+                nombre: 'Blusa en encaje beige',
+                descripcion: 'Blusa en encaje beige, con una silueta delicada y detalles de inspiración artesanal.',
+                composicion: 'Encaje 70% algodón / 30% poliamida',
+                cuidado: 'Lavado manual delicado con jabón neutro. Secar extendida a la sombra.',
+                precio: 480000,
+                colores: [{ nombre: 'beige melocotón', hex: '#D2A68A' }],
+                tipo: 'blusa', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-08', numeroPieza: '08', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'orilla', lookNombre: 'Look 04 — Orilla',
+                nombre: 'Jean con entramado de cuero y flecos cafés',
+                descripcion: 'Jean con entramado de cuero y flecos cafés, intervenido manualmente (mismo diseño de la pieza 04, también presente en el look 02).',
+                composicion: 'Denim 100% algodón · Entramado cuero sintético PU flexible',
+                cuidado: 'Limpiar entramado con paño húmedo. No sumergir ni planchar sobre los flecos.',
+                precio: 800000,
+                colores: [
+                    { nombre: 'azul lavado', hex: '#8AA3BC' },
+                    { nombre: 'bordado rojo', hex: '#8E2A2A' },
+                    { nombre: 'pretina burdeos', hex: '#6B1F22' },
+                    { nombre: 'cuero y flecos café/caramelo', hex: '#A8662F' }
+                ],
+                tipo: 'jean', grupoDiseno: 'jean-entramado-cuero', tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-09', numeroPieza: '09', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'desfase', lookNombre: 'Look 05 — Desfase',
+                nombre: 'Chaqueta denim negra deconstruida',
+                descripcion: 'Chaqueta denim negra deconstruida, con cortes y construcción asimétrica.',
+                composicion: 'Denim 100% algodón · Forro 100% viscosa',
+                cuidado: 'Limpieza especializada o lavado en frío al revés.',
+                precio: 960000,
+                colores: [
+                    { nombre: 'carbón', hex: '#3A3A3E' },
+                    { nombre: 'gris', hex: '#7C7F85' },
+                    { nombre: 'rosa', hex: '#C25A7C' }
+                ],
+                tipo: 'chaqueta', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-10', numeroPieza: '10', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'desfase', lookNombre: 'Look 05 — Desfase',
+                nombre: 'Jean índigo con franja borgoña y flecos negros',
+                descripcion: 'Jean índigo con franja borgoña y flecos negros (mismo diseño de la pieza 12, también presente en el look 06).',
+                composicion: 'Denim 100% algodón · Entramado y flecos PU negro',
+                cuidado: 'Limpiar zonas de flecos con paño húmedo. No planchar aplicaciones.',
+                precio: 820000,
+                colores: [
+                    { nombre: 'índigo', hex: '#232B3F' },
+                    { nombre: 'franja de terciopelo borgoña', hex: '#6E1426' },
+                    { nombre: 'entramado y flecos negros', hex: '#1C1C1F' }
+                ],
+                tipo: 'jean', grupoDiseno: 'jean-indigo-franja-borgona', tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-11', numeroPieza: '11', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'veta', lookNombre: 'Look 06 — Veta',
+                nombre: 'Top halter tejido en tono borgoña',
+                descripcion: 'Top halter tejido en tono borgoña, con construcción manual y transparencias.',
+                composicion: 'Hilo de crochet 100% algodón',
+                cuidado: 'Lavar a mano en agua fría. Secar extendido sobre superficie plana.',
+                precio: 670000,
+                colores: [{ nombre: 'borgoña', hex: '#7B1E22' }],
+                tipo: 'top', grupoDiseno: null, tallas: ['XS', 'S', 'M', 'L']
+            },
+            {
+                id: 'pieza-12', numeroPieza: '12', unidadesEdicion: 26, serie: 'Serie 01',
+                lookId: 'veta', lookNombre: 'Look 06 — Veta',
+                nombre: 'Jean índigo con franja borgoña y flecos negros',
+                descripcion: 'Jean índigo con franja borgoña y flecos negros.',
+                composicion: 'Denim 100% algodón · Entramado y flecos PU negro',
+                cuidado: 'Limpiar zonas de flecos con paño húmedo. No planchar aplicaciones.',
+                precio: 820000,
+                colores: [
+                    { nombre: 'índigo', hex: '#232B3F' },
+                    { nombre: 'franja de terciopelo borgoña', hex: '#6E1426' },
+                    { nombre: 'entramado y flecos negros', hex: '#1C1C1F' }
+                ],
+                tipo: 'jean', grupoDiseno: 'jean-indigo-franja-borgona', tallas: ['XS', 'S', 'M', 'L']
+            }
+        ];
+
+        const CATALOGO_LOOKS = [
+            {
+                id: 'entretrama', numero: 'Look 01', nombre: 'Entretrama',
+                tituloCompleto: 'Look 01 — Entretrama',
+                slotFrente: 'look-01-frente', slotEspalda: 'look-01-espalda',
+                galeriaSlots: [
+                    { key: 'look-01-frente', titulo: 'Vista Frontal — Estudio' },
+                    { key: 'look-01-espalda', titulo: 'Vista Posterior — Estudio' },
+                    { key: 'charm-01', titulo: 'Detalle Charm Dorado Coleccionable' }
+                ],
+                piezasIds: ['pieza-01', 'pieza-02'],
+                hotspots: [
+                    { materialId: '07', x: 43, y: 47 },
+                    { materialId: '01', x: 52, y: 66 }
+                ]
+            },
+            {
+                id: 'moroa', numero: 'Look 02', nombre: 'Moroa',
+                tituloCompleto: 'Look 02 — Moroa',
+                slotFrente: 'look-02-frente', slotEspalda: 'look-02-espalda',
+                galeriaSlots: [
+                    { key: 'look-02-frente', titulo: 'Vista Frontal — Estudio' },
+                    { key: 'look-02-espalda', titulo: 'Vista Posterior — Estudio' }
+                ],
+                piezasIds: ['pieza-03', 'pieza-04'],
+                hotspots: [
+                    { materialId: '03', x: 38, y: 24 },
+                    { materialId: '01', x: 50, y: 31 },
+                    { materialId: '07', x: 43, y: 46 },
+                    { materialId: '06', x: 63, y: 64 },
+                    { materialId: '04', x: 58, y: 89 }
+                ]
+            },
+            {
+                id: 'vivencia', numero: 'Look 03', nombre: 'Vivencia',
+                tituloCompleto: 'Look 03 — Vivencia',
+                slotFrente: 'look-03-frente', slotEspalda: 'look-03-espalda',
+                galeriaSlots: [
+                    { key: 'look-03-frente', titulo: 'Vista Frontal — Estudio' },
+                    { key: 'look-03-espalda', titulo: 'Vista Posterior — Estudio' },
+                    { key: 'book-09', titulo: 'Editorial Book — Playa y Plátanos' },
+                    { key: 'book-10', titulo: 'Editorial Book — Detalle Corset' }
+                ],
+                piezasIds: ['pieza-05', 'pieza-06'],
+                hotspots: [
+                    { materialId: '02', x: 48, y: 23 },
+                    { materialId: '05', x: 51, y: 33 },
+                    { materialId: '07', x: 43, y: 46 },
+                    { materialId: '01', x: 55, y: 47 }
+                ]
+            },
+            {
+                id: 'orilla', numero: 'Look 04', nombre: 'Orilla',
+                tituloCompleto: 'Look 04 — Orilla',
+                slotFrente: 'look-04-frente', slotEspalda: 'look-04-espalda',
+                galeriaSlots: [
+                    { key: 'look-04-frente', titulo: 'Vista Frontal — Estudio' },
+                    { key: 'look-04-espalda', titulo: 'Vista Posterior — Estudio' }
+                ],
+                piezasIds: ['pieza-07', 'pieza-08'],
+                hotspots: [
+                    { materialId: '03', x: 46, y: 27 },
+                    { materialId: '07', x: 43, y: 46 },
+                    { materialId: '01', x: 50, y: 62 },
+                    { materialId: '06', x: 63, y: 65 },
+                    { materialId: '04', x: 58, y: 89 }
+                ]
+            },
+            {
+                id: 'desfase', numero: 'Look 05', nombre: 'Desfase',
+                tituloCompleto: 'Look 05 — Desfase',
+                slotFrente: 'look-05-frente', slotEspalda: 'look-05-espalda',
+                galeriaSlots: [
+                    { key: 'look-05-frente', titulo: 'Vista Frontal — Estudio' },
+                    { key: 'look-05-espalda', titulo: 'Vista Posterior — Estudio' },
+                    { key: 'book-06', titulo: 'Editorial Book — Jungla Jengibre Rojo' },
+                    { key: 'book-07', titulo: 'Editorial Book — Chaqueta Deconstruida' }
+                ],
+                piezasIds: ['pieza-09', 'pieza-10'],
+                hotspots: [
+                    { materialId: '05', x: 47, y: 27 },
+                    { materialId: '07', x: 44, y: 46 },
+                    { materialId: '01', x: 51, y: 63 },
+                    { materialId: '06', x: 63, y: 68 },
+                    { materialId: '04', x: 58, y: 89 }
+                ]
+            },
+            {
+                id: 'veta', numero: 'Look 06', nombre: 'Veta',
+                tituloCompleto: 'Look 06 — Veta',
+                slotFrente: 'look-06-frente', slotEspalda: 'look-06-espalda',
+                galeriaSlots: [
+                    { key: 'look-06-frente', titulo: 'Vista Frontal — Estudio' },
+                    { key: 'look-06-espalda', titulo: 'Vista Posterior — Estudio' },
+                    { key: 'book-01', titulo: 'Editorial Book — Tierra Roja' },
+                    { key: 'book-02', titulo: 'Editorial Book — Tierra Roja Cenital' },
+                    { key: 'book-04', titulo: 'Editorial Book — Sofá y Alfombra' }
+                ],
+                piezasIds: ['pieza-11', 'pieza-12'],
+                hotspots: [
+                    { materialId: '02', x: 50, y: 26 },
+                    { materialId: '07', x: 44, y: 46 },
+                    { materialId: '01', x: 51, y: 64 },
+                    { materialId: '04', x: 58, y: 89 }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           5. TEXTOS LITERALES DE HOTSPOTS Y LOS 3 CHARMS DE ABAJO
+           ===================================================================== */
+        const MATERIALES_HOTSPOTS_TEXTOS = {
+            '01': {
+                codigo: '01',
+                tituloCorto: 'Denim',
+                titulo: '01 — DENIM: EL TIEMPO EN LA TELA',
+                texto: 'Antes de convertirse en una prenda cotidiana, el denim fue una tela creada para resistir. Su nombre se relaciona con Nîmes, Francia, y su característico azul proviene del índigo. En Casa Reburu retomamos esa historia para transformarla: cada desgaste, costura y contraste hace que el tiempo también forme parte de la prenda.',
+                proceso: 'Seleccionamos denim 100% algodón de 12,5 oz, lo cortamos e intervenimos panel por panel en taller y lo numeramos dentro de la Serie 01 antes de entregarlo.'
+            },
+            '02': {
+                codigo: '02',
+                tituloCorto: 'Crochet',
+                titulo: '02 — CROCHET: DE LAS MANOS A LAS NUEVAS GENERACIONES',
+                texto: 'Hay conocimientos que no necesitan escribirse para permanecer. En La Guajira, el tejido Wayúu conserva técnicas como el crochet y el paleteado, transmitidas dentro de las comunidades. Cada lazada recuerda que las manos también construyen memoria. En Reburu, esa relación entre hilo y tiempo encuentra nuevas formas de expresión.',
+                proceso: 'Hilos de algodón peinado tejidos puntada a puntada y ensamblados manualmente sobre cada silueta limitada.'
+            },
+            '03': {
+                codigo: '03',
+                tituloCorto: 'Encaje',
+                titulo: '03 — ENCAJE: LA BELLEZA DE LO QUE DEJA PASAR LA LUZ',
+                texto: 'El encaje construye sin ocultar. Sus vacíos y entrelazamientos han acompañado distintas formas de vestir y expresar delicadeza. En Colombia, los oficios de tejeduría y elaboración de encajes hacen parte de un patrimonio manual diverso. Aquí la transparencia deja de ser un detalle romántico y se convierte en una nueva manera de habitar la prenda.',
+                proceso: 'Superposición controlada de encaje sobre denim para equilibrar transparencia y resistencia estructural.'
+            },
+            '04': {
+                codigo: '04',
+                tituloCorto: 'Flecos y Trenzados',
+                titulo: '04 — FLECOS Y TRENZADOS: EL MOVIMIENTO TAMBIÉN SE HEREDA',
+                texto: 'Trenzar es convertir líneas separadas en una sola estructura. En Guacamayas, Boyacá, la cestería en fique conserva técnicas de tejido transmitidas entre generaciones. Reburu toma ese lenguaje de unión y lo lleva a nuevas superficies, movimientos y siluetas.',
+                proceso: 'Tiras cortadas y trenzadas a mano que se fijan en los costados de cada jean y en las borlas textiles del charm.'
+            },
+            '05': {
+                codigo: '05',
+                tituloCorto: 'Patchwork',
+                titulo: '05 — PATCHWORK: FRAGMENTOS QUE CONSTRUYEN IDENTIDAD',
+                texto: 'No todo tiene que comenzar desde cero. A veces, lo nuevo aparece cuando aprendemos a unir lo que ya existe. El patchwork recoge esa idea de reconstrucción: distintos fragmentos encuentran un lugar común y construyen una identidad que no se parece a ninguna otra.',
+                proceso: 'Cada fragmento de tela es trazado, unido con costura reforzada y forrado en viscosa 100% para garantizar confort al contacto con la piel.'
+            },
+            '06': {
+                codigo: '06',
+                tituloCorto: 'Cuero',
+                titulo: '06 — CUERO: EL VALOR DE TRABAJAR LA MATERIA',
+                texto: 'La materia cambia cuando pasa por las manos de quien la trabaja. En Jericó, Antioquia, la guarnielería conserva un oficio artesanal relacionado con el trabajo del cuero y la elaboración de piezas funcionales. En Casa Reburu retomamos esa relación entre material, oficio y diseño para explorar nuevas formas de construcción.',
+                proceso: 'Entramado lateral con base textil de poliéster y recubrimiento PU flexible de alta durabilidad.'
+            },
+            '07': {
+                codigo: '07',
+                tituloCorto: 'Detalles Metálicos',
+                titulo: '07 — DETALLES METÁLICOS: PEQUEÑAS PIEZAS, GRANDES SIGNIFICADOS',
+                texto: 'En Colombia, la filigrana momposina demuestra cómo un material puede transformarse en piezas de gran delicadeza a través del trabajo manual. Los pequeños detalles también construyen identidad: aquello que parece mínimo puede convertirse en lo que hace única una prenda.',
+                proceso: 'Aleación metálica con acabado dorado resistente al desgaste y oxidación, acompañada de su tarjeta trasera: «Pequeña referencia de la colección».'
+            }
+        };
+
+        const CHARMS_SHOWCASE = [
+            {
+                numero: '01 / 04',
+                tituloEscena: 'Raíz & Cuero Llanero',
+                slotKey: 'charm-01',
+                copyTarjeta: TEXTOS_CONFIG.copyCharmTarjeta,
+                resumen: 'Posado sobre tierra roja, este charm rinde homenaje al oficio artesanal del cuero colombiano en los Llanos Orientales: un saber heredado de talabarteros y manos que moldean la materia prima con paciencia, memoria y respeto por el territorio.',
+                hotspots: [
+                    { materialId: '06', x: 52, y: 49, label: '06 — Cuero & Oficio Artesanal' }
+                ]
+            },
+            {
+                numero: '02 / 04',
+                tituloEscena: 'Reburú Nocturno',
+                slotKey: 'charm-02',
+                copyTarjeta: TEXTOS_CONFIG.copyCharmTarjeta,
+                resumen: 'Entre copas de vino y terciopelo, esta escena recuerda que aunque tenemos el poder de convertir la cultura en historia e identidad, no todo consiste en cargar ese peso con solemnidad: también es vivir libremente, siendo bohemias, rockstars, urbanas e imperfectas, pero más colombianas que nunca.',
+                hotspots: [
+                    { materialId: '07', x: 48, y: 46, label: '07 — Identidad en Movimiento' }
+                ]
+            },
+            {
+                numero: '03 / 04',
+                tituloEscena: 'Geometría Botánica',
+                slotKey: 'charm-03',
+                copyTarjeta: TEXTOS_CONFIG.copyCharmTarjeta,
+                resumen: 'Descansando sobre una hoja tropical, el charm dialoga con la exuberancia de nuestra vegetación y revela los patrones orgánicos, nervaduras y simetrías naturales que nos rodean e inspiran cada entramado de la colección.',
+                hotspots: [
+                    { materialId: '04', x: 52, y: 50, label: '04 — Patrones & Entramados' }
+                ]
+            },
+            {
+                numero: '04 / 04',
+                tituloEscena: 'Belleza Cotidiana',
+                slotKey: 'charm-04',
+                copyTarjeta: TEXTOS_CONFIG.copyCharmTarjeta,
+                resumen: 'Colgado alrededor de un racimo de plátanos —como se ven en los mercados y tiendas de barrio—, demuestra cómo lo más cotidiano y simple de nuestra cultura se transforma en un objeto de deseo y belleza cuando se mira desde otra perspectiva.',
+                hotspots: [
+                    { materialId: '07', x: 50, y: 48, label: '07 — Pequeña Referencia de la Colección' }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           6. CARRITO PERSISTENTE EN LOCALSTORAGE CON RESPALDO EN MEMORIA
+           ===================================================================== */
+        const CART_STORAGE_KEY = 'casa_reburu_serie01_cart';
+        let memoryCartFallback = [];
+
+        function getCart() {
+            try {
+                const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : memoryCartFallback;
+            } catch (e) {
+                return memoryCartFallback;
+            }
+        }
+
+        function saveCart(items) {
+            memoryCartFallback = items;
+            try {
+                window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                // Respaldo en memoria activo
+            }
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function formatCOP(amount) {
+            return '$' + Number(amount).toLocaleString('es-CO');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function addToCart(piezaId, talla) {
+            if (!talla) {
+                showToast('Elige una talla (XS, S, M, L)');
+                return;
+            }
+            const pieza = CATALOGO_PIEZAS.find(p => p.id === piezaId);
+            if (!pieza) return;
+            const look = CATALOGO_LOOKS.find(l => l.id === pieza.lookId);
+
+            const cart = getCart();
+            const existingIndex = cart.findIndex(item => item.piezaId === piezaId && item.talla === talla);
+
+            if (existingIndex >= 0) {
+                cart[existingIndex].cantidad += 1;
+            } else {
+                cart.push({
+                    piezaId: pieza.id,
+                    numeroPieza: pieza.numeroPieza,
+                    unidadesEdicion: pieza.unidadesEdicion,
+                    nombre: pieza.nombre,
+                    lookNombre: pieza.lookNombre,
+                    precio: pieza.precio,
+                    talla: talla,
+                    cantidad: 1,
+                    slotFoto: look ? look.slotFrente : 'look-01-frente'
+                });
+            }
+
+            saveCart(cart);
+            showToast('Agregado');
+            openCartDrawer();
+        }
+
+        function updateCartQuantity(index, delta) {
+            const cart = getCart();
+            if (!cart[index]) return;
+            cart[index].cantidad += delta;
+            if (cart[index].cantidad <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart(cart);
+        }
+
+        function removeCartItem(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        function updateCartBadge() {
+            const cart = getCart();
+            const totalUnits = cart.reduce((acc, item) => acc + item.cantidad, 0);
+            const badge = document.getElementById('header-cart-badge');
+            if (badge) badge.textContent = String(totalUnits);
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-list');
+            const subtotalEl = document.getElementById('cart-subtotal-amount');
+            if (!container || !subtotalEl) return;
+
+            const cart = getCart();
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="py-12 text-center space-y-4">
+                        <p class="font-editorial italic text-2xl text-[#0A0A0A]">Tu bolsa está vacía.</p>
+                        <p class="text-xs text-[#0A0A0A]/80">Explora los 6 looks de la Serie 01 y elige tu talla.</p>
+                        <button type="button" onclick="closeCartDrawer(); navigateToSection('coleccion-anchor')" class="btn-secondary px-5 py-2.5 text-xs uppercase tracking-widest">
+                            Ver colección
+                        </button>
+                    </div>
+                `;
+                subtotalEl.textContent = '$0 COP';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                subtotal += item.precio * item.cantidad;
+                return `
+                    <div class="flex gap-4 pb-4 border-b border-black/15">
+                        <img src="${getImageSrc(item.slotFoto)}"
+                            onerror="handleImageFallback(this, '${item.slotFoto}')"
+                            alt="${item.nombre}"
+                            class="w-20 h-28 object-cover border border-black bg-[#F5F4F0] shrink-0">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="font-mono-tech text-[10px] uppercase tracking-wider bg-[#0A0A0A] text-white px-1.5 py-0.5 font-bold">
+                                        ${item.numeroPieza} / ${item.unidadesEdicion}
+                                    </span>
+                                    <button type="button" onclick="removeCartItem(${idx})" class="bg-transparent border-0 p-0 text-[11px] underline hover:text-[#6E1426] cursor-pointer">
+                                        Quitar
+                                    </button>
+                                </div>
+                                <h3 class="font-editorial text-lg font-semibold leading-snug mt-1">${item.nombre}</h3>
+                                <p class="text-[11px] font-mono-tech text-[#0A0A0A] mt-0.5">Talla: <strong>${item.talla}</strong></p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="inline-flex items-center border border-black">
+                                    <button type="button" onclick="updateCartQuantity(${idx}, -1)" class="px-2.5 py-1 text-xs font-bold hover:bg-[#6E1426] hover:text-white cursor-pointer" aria-label="Disminuir cantidad">−</button>
+                                    <span class="px-3 py-1 font-mono-tech text-xs">${item.cantidad}</span>
+                                    <button type="button" onclick="updateCartQuantity(${idx}, 1)" class="px-2.5 py-1 text-xs font-bold hover:bg-[#6E1426] hover:text-white cursor-pointer" aria-label="Aumentar cantidad">+</button>
+                                </div>
+                                <span class="font-mono-tech text-xs font-bold">${formatCOP(item.precio * item.cantidad)} COP</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalEl.textContent = `${formatCOP(subtotal)} COP`;
+        }
+
+        function openCartDrawer() {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const msgEl = document.getElementById('checkout-status-msg');
+            if (msgEl) msgEl.classList.add('hidden');
+            renderCartItems();
+            if (backdrop) backdrop.classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+
+        function openHotspotDrawer(materialId) {
+            const mat = MATERIALES_HOTSPOTS_TEXTOS[materialId];
+            if (!mat) return;
+            document.getElementById('hotspot-drawer-code').textContent = `MATERIAL ${mat.codigo}`;
+            document.getElementById('hotspot-drawer-title').textContent = mat.titulo;
+            document.getElementById('hotspot-drawer-body').textContent = mat.texto;
+            document.getElementById('hotspot-drawer-process').textContent = mat.proceso;
+            document.getElementById('hotspot-drawer-backdrop').classList.remove('hidden');
+        }
+
+        function closeHotspotDrawer() {
+            const backdrop = document.getElementById('hotspot-drawer-backdrop');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeHotspotDrawer();
+                closeCartDrawer();
+                closeMobileMenu();
+            }
+        });
+
+        /* =====================================================================
+           7. VISTA PRINCIPAL (HERO CARRUSEL AUTOMÁTICO + COPIES + 6 LOOKS + 3 CHARMS)
+           ===================================================================== */
+        function renderHomeView(scrollTargetId = null) {
+            const root = document.getElementById('app-root');
+            const scene = HERO_BOOK_SCENES[heroSceneIndex];
+
+            root.innerHTML = `
+                <!-- 1. HERO CARRUSEL AUTOMÁTICO (3.5s + FLECHAS + COPIES LITERALES) -->
+                <section id="hero-carousel-container" class="border-b border-black bg-white">
+                    
+                    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono-tech text-[11px] tracking-[0.22em] uppercase">
+                            <span>CASA REBÚRU — SERIE 01</span>
+                            <span class="bg-[#0A0A0A] text-white px-2.5 py-0.5">DROP 01 · AUTOMÁTICO</span>
+                        </div>
+                        <h1 class="font-editorial text-5xl sm:text-7xl lg:text-[6rem] font-semibold uppercase tracking-[-0.02em] leading-[0.9] text-[#0A0A0A]">
+                            ESTACIONALIDAD CAMBIANTE
+                        </h1>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-8 pb-10 sm:pb-14">
+                        <div class="border border-black bg-[#F5F4F0]">
+                            <!-- Contenedor Fotográfico del Carrusel con Flechas -->
+                            <div class="relative aspect-[4/3] sm:aspect-[16/9] w-full overflow-hidden bg-[#F5F4F0]">
+                                <img id="hero-slide-img"
+                                    src="${getImageSrc(scene.slotKey)}"
+                                    onerror="handleImageFallback(this, '${scene.slotKey}')"
+                                    alt="${scene.escena}"
+                                    class="w-full h-full object-cover block">
+
+                                <!-- Flechas laterales limpias sin recuadro (← y →) -->
+                                <button type="button" onclick="stepHeroScene(-1)"
+                                    class="btn-frameless absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 px-2 py-2 text-2xl sm:text-3xl font-normal drop-shadow-sm"
+                                    aria-label="Diapositiva anterior">
+                                    ←
+                                </button>
+                                <button type="button" onclick="stepHeroScene(1)"
+                                    class="btn-frameless absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 px-2 py-2 text-2xl sm:text-3xl font-normal drop-shadow-sm"
+                                    aria-label="Diapositiva siguiente">
+                                    →
+                                </button>
+                            </div>
+
+                            <!-- Panel Sólido Negro debajo de la foto (Cero texto directo sobre foto) -->
+                            <div class="bg-[#0A0A0A] text-white px-5 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-t border-black">
+                                <div class="space-y-2 max-w-3xl">
+                                    <p id="hero-slide-escena" class="font-mono-tech text-[11px] tracking-[0.22em] uppercase text-white/80">
+                                        ${scene.escena}
+                                    </p>
+                                    <p id="hero-slide-copy1" class="font-editorial italic text-2xl sm:text-3xl text-white leading-snug">
+                                        ${scene.copyPrincipal}
+                                    </p>
+                                    <p id="hero-slide-copy2" class="text-xs sm:text-sm text-white/90 font-medium">
+                                        ${scene.copySecundario}
+                                    </p>
+                                    <p id="hero-slide-badge" class="font-mono-tech text-[11px] text-white/75 pt-1">
+                                        ${scene.pieBadge}
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-4 shrink-0">
+                                    <div class="flex items-center gap-1.5" role="group" aria-label="Seleccionar escena del carrusel">
+                                        ${HERO_BOOK_SCENES.map((s, idx) => `
+                                            <button type="button" onclick="setHeroScene(${idx})"
+                                                class="hero-dot-btn btn-frameless-light font-mono-tech px-1.5 py-1 text-xs font-bold ${idx === heroSceneIndex ? 'is-active' : ''}">
+                                                ${s.id}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+
+                                    <button type="button" onclick="document.getElementById('coleccion-anchor').scrollIntoView({behavior: 'smooth'})"
+                                        class="btn-inverse px-5 py-2.5 text-xs tracking-[0.2em] uppercase font-bold">
+                                        Explorar colección
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANUNCIO EDITORIAL DEL TEST DE COLORIMETRÍA ANTES DE LA COLECCIÓN -->
+                <section class="py-10 sm:py-14 px-4 sm:px-8 max-w-7xl mx-auto border-b border-black bg-[#F5F4F0]">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-0.5 text-[10px] tracking-[0.22em] uppercase font-bold">
+                                    ASESORÍA PERSONALIZADA · CIELAB
+                                </span>
+                                <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#0A0A0A]">
+                                    Cámara en vivo o calibración manual
+                                </span>
+                            </div>
+                            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#0A0A0A] leading-tight">
+                                Descubre qué piezas y colores de la Serie 01 armonizan contigo
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#0A0A0A] leading-relaxed">
+                                Analiza tu contraste, temperatura y profundidad en tu navegador para recibir tu paleta de 12 tonos y los looks de Casa Reburú que más te favorecen.
+                            </p>
+                        </div>
+                        <div class="shrink-0">
+                            <button type="button" onclick="navigateToView('colorimetria')"
+                                class="btn-primary px-6 py-4 text-xs tracking-[0.2em] uppercase font-semibold w-full sm:w-auto">
+                                Hacer test de colorimetría →
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. GRILLA DE COLECCIÓN (6 LOOKS / 12 PIEZAS — HOVER FRENTE/ESPALDA + EXPLORAR LOOK) -->
+                <section id="coleccion-anchor" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto border-b border-black">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                        <div>
+                            <p class="font-mono-tech text-xs tracking-[0.22em] uppercase font-bold mb-2">SERIE 01 — 6 LOOKS / 12 PIEZAS NUMERADAS</p>
+                            <h2 class="font-editorial text-4xl sm:text-6xl font-semibold text-[#0A0A0A]">
+                                Colección Estacionalidad Cambiante
+                            </h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#0A0A0A] max-w-md leading-relaxed">
+                            Pasa el cursor sobre cada modelo para descubrir la vista posterior. Pulsa <strong>Explorar look</strong> para entrar a su galería del book, precios, tallas y agregar al carrito.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+                        ${CATALOGO_LOOKS.map((look, idx) => {
+                            const p1 = CATALOGO_PIEZAS.find(p => p.id === look.piezasIds[0]);
+                            const p2 = CATALOGO_PIEZAS.find(p => p.id === look.piezasIds[1]);
+                            return `
+                                <article class="look-card-wrapper flex flex-col border border-black bg-white" id="home-look-${look.id}">
+                                    <div class="relative aspect-[3/4] bg-[#F5F4F0] border-b border-black overflow-hidden">
+                                        <button type="button" onclick="openLook('${look.id}')" class="block w-full h-full p-0 border-0 bg-transparent cursor-pointer" aria-label="Explorar ${look.tituloCompleto}">
+                                            <img src="${getImageSrc(look.slotFrente)}"
+                                                onerror="handleImageFallback(this, '${look.slotFrente}')"
+                                                alt="${look.tituloCompleto} — Frente"
+                                                loading="${idx < 3 ? 'eager' : 'lazy'}"
+                                                class="w-full h-full object-cover block">
+                                            <img src="${getImageSrc(look.slotEspalda)}"
+                                                onerror="handleImageFallback(this, '${look.slotEspalda}')"
+                                                alt="${look.tituloCompleto} — Espalda"
+                                                class="look-card-back absolute inset-0 w-full h-full object-cover block bg-[#F5F4F0]">
+                                        </button>
+
+                                        <div class="absolute top-3 left-3 bg-white border border-black px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.2em] uppercase font-bold pointer-events-none">
+                                            <span class="front-label">FRENTE</span>
+                                            <span class="back-label hidden">ESPALDA</span>
+                                        </div>
+
+                                        <button type="button" onclick="toggleMobileCardSide('${look.id}', event)"
+                                            class="lg:hidden btn-secondary absolute bottom-3 right-3 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.16em] uppercase font-bold">
+                                            Frente / Espalda
+                                        </button>
+                                    </div>
+
+                                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5 bg-white text-[#0A0A0A]">
+                                        <div class="space-y-3">
+                                            <button type="button" onclick="openLook('${look.id}')" class="bg-transparent border-0 p-0 text-left font-editorial text-2xl sm:text-3xl font-semibold hover:text-[#6E1426] transition-colors block cursor-pointer">
+                                                ${look.tituloCompleto}
+                                            </button>
+
+                                            <div class="space-y-2.5 pt-2 border-t border-black/15 text-xs">
+                                                <div class="flex items-start justify-between gap-2">
+                                                    <div>
+                                                        <p class="font-semibold text-[#0A0A0A]">${p1.nombre}</p>
+                                                        <p class="font-mono-tech text-[11px] text-[#0A0A0A]">${p1.numeroPieza} / ${p1.unidadesEdicion}</p>
+                                                    </div>
+                                                    <span class="font-mono-tech font-bold shrink-0">${formatCOP(p1.precio)} COP</span>
+                                                </div>
+                                                <div class="flex items-start justify-between gap-2 pt-2 border-t border-black/10">
+                                                    <div>
+                                                        <p class="font-semibold text-[#0A0A0A]">${p2.nombre}</p>
+                                                        <p class="font-mono-tech text-[11px] text-[#0A0A0A]">${p2.numeroPieza} / ${p2.unidadesEdicion}</p>
+                                                    </div>
+                                                    <span class="font-mono-tech font-bold shrink-0">${formatCOP(p2.precio)} COP</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button type="button" onclick="openLook('${look.id}')"
+                                            class="btn-primary w-full py-3.5 text-xs tracking-[0.2em] uppercase font-semibold">
+                                            Explorar look
+                                        </button>
+                                    </div>
+                                </article>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Interludio Editorial -->
+                    <div class="mt-20 py-10 px-6 bg-[#0A0A0A] text-white text-center space-y-3">
+                        <p class="font-editorial italic text-2xl sm:text-4xl text-white">
+                            ${TEXTOS_CONFIG.interludios[2]}
+                        </p>
+                        <p class="font-mono-tech text-xs tracking-[0.22em] uppercase text-white/80">
+                            ${TEXTOS_CONFIG.interludios[3]}
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 4. SECCIÓN INFERIOR DE LOS 3 CHARMS: SOLO IMAGEN LIMPIA + INFO AL PASAR EL CURSOR -->
+                <section id="materiales-anchor" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+                    <div class="max-w-3xl mb-12 space-y-3">
+                        <span class="bg-[#0A0A0A] text-white font-mono-tech px-3 py-1 text-[11px] tracking-[0.22em] uppercase">
+                            ${TEXTOS_CONFIG.copyCharmTarjeta}
+                        </span>
+                        <h2 class="font-editorial text-4xl sm:text-6xl font-semibold text-[#0A0A0A]">
+                            El Charm & Historia de Materiales
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#0A0A0A] leading-relaxed">
+                            Pasa el cursor sobre cada fotografía del charm (o tócala en móvil) para descubrir los materiales, tradiciones textiles colombianas y el proceso hasta llegar a tus manos.
+                        </p>
+                    </div>
+
+                    <!-- Grilla de 4 Charms: Imagen limpia + Historia de cada escena al pasar el cursor encima -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                        ${CHARMS_SHOWCASE.map(charm => `
+                            <article onclick="this.classList.toggle('is-revealed')"
+                                class="charm-card-clean relative border border-black bg-[#F5F4F0] aspect-[3/4] overflow-hidden group cursor-pointer">
+                                
+                                <!-- Imagen 100% limpia sin textos debajo -->
+                                <img src="${getImageSrc(charm.slotKey)}"
+                                    onerror="handleImageFallback(this, '${charm.slotKey}')"
+                                    alt="${charm.tituloEscena} — ${charm.copyTarjeta}"
+                                    class="w-full h-full object-cover block">
+
+                                <!-- Puntos sutiles sobre el charm -->
+                                ${charm.hotspots.map(hp => `
+                                    <button type="button"
+                                        onclick="event.stopPropagation(); openHotspotDrawer('${hp.materialId}')"
+                                        style="left: ${hp.x}%; top: ${hp.y}%;"
+                                        class="hotspot-dot"
+                                        aria-label="${hp.label}">
+                                    </button>
+                                `).join('')}
+
+                                <!-- Panel sólido con la historia detrás de cada escena al pasar el cursor encima -->
+                                <div class="charm-hover-panel absolute inset-0 bg-[#0A0A0A]/95 text-white p-5 sm:p-6 flex flex-col justify-between z-30">
+                                    <div class="space-y-3 overflow-y-auto pr-1">
+                                        <div class="flex items-center justify-between border-b border-white/20 pb-2">
+                                            <span class="font-mono-tech text-[10px] tracking-[0.22em] uppercase font-bold">
+                                                CHARM ${charm.numero}
+                                            </span>
+                                            <span class="font-mono-tech text-[9px] uppercase text-white/75">
+                                                ${charm.copyTarjeta}
+                                            </span>
+                                        </div>
+                                        <h3 class="font-editorial text-2xl font-semibold text-white leading-tight">
+                                            ${charm.tituloEscena}
+                                        </h3>
+                                        <p class="text-xs sm:text-[13px] leading-relaxed text-white/95">
+                                            ${charm.resumen}
+                                        </p>
+                                    </div>
+
+                                    <div class="space-y-2 pt-3 border-t border-white/20">
+                                        ${charm.hotspots.map(hp => `
+                                            <button type="button"
+                                                onclick="event.stopPropagation(); openHotspotDrawer('${hp.materialId}')"
+                                                class="btn-inverse w-full text-left px-3 py-2 text-[11px] font-semibold flex items-center justify-between">
+                                                <span>${hp.label}</span>
+                                                <span>→</span>
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+
+                    <!-- Los 7 Referentes de Oficios -->
+                    <div class="space-y-6 mb-16">
+                        <h3 class="font-editorial text-3xl sm:text-4xl font-semibold border-b border-black pb-3">
+                            Historia de Materiales y Referentes Culturales (01 — 07)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${Object.values(MATERIALES_HOTSPOTS_TEXTOS).map(mat => `
+                                <article class="border border-black p-6 bg-white flex flex-col justify-between space-y-4">
+                                    <div class="space-y-2.5">
+                                        <span class="inline-block bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-0.5 text-[10px] tracking-widest">
+                                            MATERIAL ${mat.codigo}
+                                        </span>
+                                        <h4 class="font-editorial text-2xl font-semibold text-[#0A0A0A]">${mat.titulo}</h4>
+                                        <p class="text-xs sm:text-sm leading-relaxed text-[#0A0A0A]">${mat.texto}</p>
+                                    </div>
+                                    <button type="button" onclick="openHotspotDrawer('${mat.codigo}')" class="btn-secondary w-full py-2 text-xs uppercase tracking-wider font-semibold">
+                                        Ver proceso hasta tus manos
+                                    </button>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Composiciones y Nota de Trazabilidad -->
+                    <div class="space-y-6 pt-8 border-t border-black">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <h3 class="font-editorial text-3xl sm:text-4xl font-semibold">Composiciones Propuestas</h3>
+                            <span class="border border-black bg-[#F5F4F0] text-[#0A0A0A] px-3 py-1.5 text-xs font-semibold">
+                                ${TEXTOS_CONFIG.avisoComposicion}
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto border border-black">
+                            <table class="w-full text-left border-collapse bg-white text-[#0A0A0A]">
+                                <thead>
+                                    <tr class="bg-[#0A0A0A] text-white font-mono-tech text-xs uppercase tracking-[0.2em]">
+                                        <th class="py-3.5 px-4 border-r border-white/20">Material</th>
+                                        <th class="py-3.5 px-4 border-r border-white/20">Composición propuesta</th>
+                                        <th class="py-3.5 px-4">Aplicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-xs sm:text-sm divide-y divide-black">
+                                    ${TEXTOS_CONFIG.tablaMateriales.map(row => `
+                                        <tr>
+                                            <td class="py-3.5 px-4 font-bold border-r border-black">${row.material}</td>
+                                            <td class="py-3.5 px-4 border-r border-black">${row.composicion}</td>
+                                            <td class="py-3.5 px-4">${row.aplicacion}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="border border-black bg-[#0A0A0A] text-white p-6 sm:p-8 space-y-2">
+                            <p class="font-mono-tech text-xs tracking-[0.22em] uppercase font-bold">REGLA DE TRAZABILIDAD</p>
+                            <p class="text-sm leading-relaxed text-white">${TEXTOS_CONFIG.reglaTrazabilidad}</p>
+                        </div>
+
+                        <div class="pt-8 text-center">
+                            <p class="font-editorial italic text-2xl sm:text-3xl text-[#0A0A0A]">${TEXTOS_CONFIG.interludios[4]}</p>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            if (scrollTargetId) {
+                setTimeout(() => {
+                    const el = document.getElementById(scrollTargetId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 40);
+            }
+        }
+
+        function toggleMobileCardSide(lookId, event) {
+            if (event) { event.preventDefault(); event.stopPropagation(); }
+            const card = document.getElementById(`home-look-${lookId}`);
+            if (!card) return;
+            card.classList.toggle('show-back');
+            const isBack = card.classList.contains('show-back');
+            card.querySelector('.front-label').classList.toggle('hidden', isBack);
+            card.querySelector('.back-label').classList.toggle('hidden', !isBack);
+        }
+
+        /* =====================================================================
+           8. VISTA DE DETALLE DEL LOOK (SIN SALTAR ARRIBA NI RECARGAR IFRAME)
+           ===================================================================== */
+        let activeDetailLookId = 'entretrama';
+        let activeGalleryIndex = 0;
+        let activeDetailTab = 'descripcion';
+
+        function openLook(slug, event) {
+            if (event) { event.preventDefault(); event.stopPropagation(); }
+            appNavState.activeView = 'look';
+            appNavState.selectedLookId = slug;
+            activeDetailLookId = slug;
+            activeGalleryIndex = 0;
+            activeDetailTab = 'descripcion';
+            renderLookDetailView(slug);
+            const appRoot = document.getElementById('app-root');
+            if (appRoot) appRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function renderLookDetailView(slug) {
+            const lookIndex = CATALOGO_LOOKS.findIndex(l => l.id === slug);
+            const look = lookIndex >= 0 ? CATALOGO_LOOKS[lookIndex] : CATALOGO_LOOKS[0];
+            activeDetailLookId = look.id;
+
+            const prevLook = CATALOGO_LOOKS[(lookIndex - 1 + CATALOGO_LOOKS.length) % CATALOGO_LOOKS.length];
+            const nextLook = CATALOGO_LOOKS[(lookIndex + 1) % CATALOGO_LOOKS.length];
+            const piezas = look.piezasIds.map(id => CATALOGO_PIEZAS.find(p => p.id === id));
+
+            const currentSlide = look.galeriaSlots[activeGalleryIndex] || look.galeriaSlots[0];
+            const root = document.getElementById('app-root');
+
+            root.innerHTML = `
+                <section id="look-detail-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+                    <!-- Barra de retorno y navegación entre Looks -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-black">
+                        <button type="button" onclick="navigateToView('home')" class="btn-secondary px-4 py-2 text-xs tracking-[0.18em] uppercase font-semibold">
+                            ← Volver a la colección
+                        </button>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="openLook('${prevLook.id}')" class="btn-secondary px-3.5 py-2 text-xs uppercase tracking-wider">
+                                ← ${prevLook.numero}
+                            </button>
+                            <button type="button" onclick="openLook('${nextLook.id}')" class="btn-secondary px-3.5 py-2 text-xs uppercase tracking-wider">
+                                ${nextLook.numero} →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Diseño Editorial: Miniaturas Verticales Izquierda + Imagen Principal Carrusel + Ficha Compra Derecha -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- COLUMNA IZQUIERDA (7 cols): MINIATURAS VERTICALES + VISOR PRINCIPAL -->
+                        <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4">
+                            <!-- Miniaturas verticales a la izquierda -->
+                            <div class="flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-visible sm:w-20 shrink-0">
+                                ${look.galeriaSlots.map((slot, idx) => `
+                                    <button type="button" onclick="setLookGallerySlide(${idx})"
+                                        class="border ${idx === activeGalleryIndex ? 'border-2 border-[#6E1426]' : 'border-black/30 hover:border-black'} bg-white p-0.5 w-16 sm:w-full shrink-0">
+                                        <div class="aspect-[3/4] bg-[#F5F4F0] overflow-hidden">
+                                            <img src="${getImageSrc(slot.key)}"
+                                                onerror="handleImageFallback(this, '${slot.key}')"
+                                                alt="${slot.titulo}"
+                                                class="w-full h-full object-cover block">
+                                        </div>
+                                    </button>
+                                `).join('')}
+                            </div>
+
+                            <!-- Imagen Principal Grande con Flechas (← →) y Hotspots -->
+                            <div class="flex-1 space-y-4">
+                                <div class="border border-black bg-[#F5F4F0] relative">
+                                    <div class="aspect-[3/4] w-full overflow-hidden relative bg-[#F5F4F0]">
+                                        <img src="${getImageSrc(currentSlide.key)}"
+                                            onerror="handleImageFallback(this, '${currentSlide.key}')"
+                                            alt="${look.tituloCompleto} — ${currentSlide.titulo}"
+                                            class="w-full h-full object-cover block">
+
+                                        <!-- Flechas limpias del carrusel de este look -->
+                                        <button type="button" onclick="stepLookGallery(-1)"
+                                            class="btn-frameless absolute left-3 top-1/2 -translate-y-1/2 px-2 py-2 text-xl sm:text-2xl font-normal"
+                                            aria-label="Imagen anterior del look">
+                                            ←
+                                        </button>
+                                        <button type="button" onclick="stepLookGallery(1)"
+                                            class="btn-frameless absolute right-3 top-1/2 -translate-y-1/2 px-2 py-2 text-xl sm:text-2xl font-normal"
+                                            aria-label="Imagen siguiente del look">
+                                            →
+                                        </button>
+
+                                        ${activeGalleryIndex === 0 ? look.hotspots.map(hp => {
+                                            const mat = MATERIALES_HOTSPOTS_TEXTOS[hp.materialId];
+                                            return `
+                                                <button type="button"
+                                                    id="detail-hp-${hp.materialId}"
+                                                    onmouseenter="highlightDetailMaterial('${hp.materialId}', true)"
+                                                    onmouseleave="highlightDetailMaterial('${hp.materialId}', false)"
+                                                    onclick="openHotspotDrawer('${hp.materialId}')"
+                                                    style="left: ${hp.x}%; top: ${hp.y}%;"
+                                                    class="hotspot-dot"
+                                                    aria-label="Material ${mat.codigo}: ${mat.tituloCorto}">
+                                                </button>
+                                            `;
+                                        }).join('') : ''}
+                                    </div>
+
+                                    <div class="bg-white border-t border-black px-4 py-2.5 flex items-center justify-between gap-2">
+                                        <span class="font-mono-tech text-[11px] uppercase font-bold text-[#0A0A0A]">
+                                            ${currentSlide.titulo}
+                                        </span>
+                                        <span class="font-mono-tech text-[11px] text-[#0A0A0A]">
+                                            0${activeGalleryIndex + 1} / 0${look.galeriaSlots.length}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Leyenda sincronizada de hotspots -->
+                                <div class="border border-black p-4 bg-white space-y-2.5">
+                                    <p class="text-xs font-semibold text-[#0A0A0A]">
+                                        Puntos de materiales y oficios (haz clic para leer la historia):
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${look.hotspots.map(hp => {
+                                            const mat = MATERIALES_HOTSPOTS_TEXTOS[hp.materialId];
+                                            return `
+                                                <button type="button"
+                                                    id="detail-legend-${hp.materialId}"
+                                                    onmouseenter="highlightDetailMaterial('${hp.materialId}', true)"
+                                                    onmouseleave="highlightDetailMaterial('${hp.materialId}', false)"
+                                                    onclick="openHotspotDrawer('${hp.materialId}')"
+                                                    class="btn-secondary px-3 py-1.5 font-mono-tech text-[11px] tracking-wider uppercase font-semibold">
+                                                    ${mat.codigo} — ${mat.tituloCorto}
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA (5 cols): PRECIOS, TALLAS (VINOTINTO AL ELEGIR), CARRITO Y PESTAÑAS -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="border-b border-black pb-4 space-y-2">
+                                <span class="bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-1 text-[10px] tracking-[0.22em] uppercase">
+                                    ${SERIE_CONFIG.serie} • ${SERIE_CONFIG.drop}
+                                </span>
+                                <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#0A0A0A]">
+                                    ${look.tituloCompleto}
+                                </h1>
+                            </div>
+
+                            <!-- Tarjetas de las 2 prendas que componen el look -->
+                            <div class="space-y-5">
+                                ${piezas.map(pieza => `
+                                    <div class="border border-black p-5 bg-white text-[#0A0A0A] space-y-4">
+                                        <div class="flex items-start justify-between gap-3">
+                                            <div>
+                                                <span class="inline-block bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-0.5 text-xs font-bold tracking-widest">
+                                                    ${pieza.numeroPieza} / ${pieza.unidadesEdicion}
+                                                </span>
+                                                <p class="font-mono-tech text-[11px] text-[#0A0A0A] mt-1">
+                                                    Pieza ${pieza.numeroPieza} · edición de ${pieza.unidadesEdicion} unidades
+                                                </p>
+                                            </div>
+                                            <p class="font-mono-tech text-lg sm:text-xl font-bold text-[#0A0A0A]">
+                                                ${formatCOP(pieza.precio)} COP
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#0A0A0A]">${pieza.nombre}</h2>
+                                            <p class="text-xs sm:text-sm text-[#0A0A0A] leading-relaxed mt-1">
+                                                ${pieza.descripcion}
+                                            </p>
+                                        </div>
+
+                                        <!-- Selector de tallas (XS, S, M, L) — se marca en rojo vinotinto (#6E1426) al elegir -->
+                                        <div class="space-y-2">
+                                            <label class="block font-mono-tech text-[11px] uppercase tracking-[0.18em] font-bold">
+                                                Talla:
+                                            </label>
+                                            <div class="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Tallas para ${pieza.nombre}">
+                                                ${pieza.tallas.map(t => `
+                                                    <button type="button"
+                                                        onclick="selectPieceSize('${pieza.id}', '${t}', this)"
+                                                        class="size-btn-${pieza.id} btn-secondary font-mono-tech py-2.5 text-xs font-bold">
+                                                        ${t}
+                                                    </button>
+                                                `).join('')}
+                                            </div>
+                                            <input type="hidden" id="selected-size-${pieza.id}" value="">
+                                        </div>
+
+                                        <button type="button"
+                                            onclick="handleAddPieceFromDetail('${pieza.id}')"
+                                            class="btn-primary w-full py-3.5 text-xs tracking-[0.22em] uppercase font-semibold">
+                                            Agregar al carrito
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <!-- Pestañas: Descripción | Cuidado y Composición | Trazabilidad -->
+                            <div class="border border-black bg-white">
+                                <div class="grid grid-cols-3 border-b border-black font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider">
+                                    <button type="button" onclick="setDetailTab('descripcion')"
+                                        class="py-3 px-2 font-bold border-r border-black ${activeDetailTab === 'descripcion' ? 'bg-[#6E1426] text-white' : 'bg-white text-black hover:bg-[#6E1426] hover:text-white'}">
+                                        Descripción
+                                    </button>
+                                    <button type="button" onclick="setDetailTab('cuidado')"
+                                        class="py-3 px-2 font-bold border-r border-black ${activeDetailTab === 'cuidado' ? 'bg-[#6E1426] text-white' : 'bg-white text-black hover:bg-[#6E1426] hover:text-white'}">
+                                        Cuidado y Composición
+                                    </button>
+                                    <button type="button" onclick="setDetailTab('trazabilidad')"
+                                        class="py-3 px-2 font-bold ${activeDetailTab === 'trazabilidad' ? 'bg-[#6E1426] text-white' : 'bg-white text-black hover:bg-[#6E1426] hover:text-white'}">
+                                        Trazabilidad
+                                    </button>
+                                </div>
+                                <div class="p-5 text-xs sm:text-sm leading-relaxed text-[#0A0A0A] space-y-2">
+                                    ${activeDetailTab === 'descripcion' ? `
+                                        <p><strong>${piezas[0].nombre}:</strong> ${piezas[0].descripcion}</p>
+                                        <p><strong>${piezas[1].nombre}:</strong> ${piezas[1].descripcion}</p>
+                                        <p class="pt-1 font-mono-tech text-[11px]">${TEXTOS_CONFIG.sloganMarca}</p>
+                                    ` : activeDetailTab === 'cuidado' ? `
+                                        <p><strong>${piezas[0].nombre}:</strong> ${piezas[0].composicion}. ${piezas[0].cuidado}</p>
+                                        <p><strong>${piezas[1].nombre}:</strong> ${piezas[1].composicion}. ${piezas[1].cuidado}</p>
+                                    ` : `
+                                        <p>${TEXTOS_CONFIG.reglaTrazabilidad}</p>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function setLookGallerySlide(idx) {
+            activeGalleryIndex = idx;
+            renderLookDetailView(activeDetailLookId);
+        }
+
+        function stepLookGallery(delta) {
+            const look = CATALOGO_LOOKS.find(l => l.id === activeDetailLookId);
+            if (!look) return;
+            activeGalleryIndex = (activeGalleryIndex + delta + look.galeriaSlots.length) % look.galeriaSlots.length;
+            renderLookDetailView(activeDetailLookId);
+        }
+
+        function setDetailTab(tabName) {
+            activeDetailTab = tabName;
+            renderLookDetailView(activeDetailLookId);
+        }
+
+        function highlightDetailMaterial(materialId, active) {
+            const dot = document.getElementById(`detail-hp-${materialId}`);
+            const btn = document.getElementById(`detail-legend-${materialId}`);
+            if (dot) dot.classList.toggle('is-highlighted', active);
+            if (btn) btn.classList.toggle('is-active', active);
+        }
+
+        function selectPieceSize(piezaId, talla, btnEl) {
+            const hidden = document.getElementById(`selected-size-${piezaId}`);
+            if (hidden) hidden.value = talla;
+            document.querySelectorAll(`.size-btn-${piezaId}`).forEach(b => {
+                b.classList.remove('is-active');
+                b.setAttribute('aria-checked', 'false');
+            });
+            btnEl.classList.add('is-active');
+            btnEl.setAttribute('aria-checked', 'true');
+        }
+
+        function handleAddPieceFromDetail(piezaId) {
+            const hidden = document.getElementById(`selected-size-${piezaId}`);
+            const talla = hidden ? hidden.value : '';
+            addToCart(piezaId, talla);
+        }
+
+        /* =====================================================================
+           9. MOTOR DE COLORIMETRÍA (CIELAB D65, ΔE2000, CÁMARA REAL, 12 SUBESTACIONES)
+           ===================================================================== */
+        const CATEGORIAS_FACIALES = {
+            piel: [
+                { id: 'porcelana', label: 'Porcelana', hex: '#F3DFD6', lab: [90, 5, 10] },
+                { id: 'clara', label: 'Clara', hex: '#E8C6B4', lab: [82, 8, 15] },
+                { id: 'clara-media', label: 'Clara-media', hex: '#DBA88D', lab: [72, 11, 19] },
+                { id: 'media-triguena', label: 'Media / Trigueña / Oliva', hex: '#C18B68', lab: [60, 12, 22] },
+                { id: 'canela', label: 'Media-profunda / Canela', hex: '#A46D4D', lab: [49, 14, 23] },
+                { id: 'morena', label: 'Morena', hex: '#835136', lab: [38, 14, 21] },
+                { id: 'oscura', label: 'Oscura', hex: '#5D3624', lab: [26, 12, 16] },
+                { id: 'muy-oscura', label: 'Muy oscura', hex: '#3D2217', lab: [16, 9, 11] }
+            ],
+            subtono: [
+                { id: 'no-se', label: 'No sé (calcular automático)', hex: '#D4D4D4' },
+                { id: 'calido', label: 'Cálido (dorado / melocotón)', hex: '#E2B484' },
+                { id: 'frio', label: 'Frío (rosado / azulado)', hex: '#E5B2C2' },
+                { id: 'neutro', label: 'Neutro', hex: '#C9B29B' },
+                { id: 'oliva', label: 'Oliva', hex: '#B4A67E' }
+            ],
+            cabello: [
+                { id: 'negro', label: 'Negro', hex: '#18181A', lab: [9, 1, 2] },
+                { id: 'castano-muy-oscuro', label: 'Castaño muy oscuro', hex: '#2B1E19', lab: [15, 5, 7] },
+                { id: 'castano-oscuro', label: 'Castaño oscuro / Chocolate', hex: '#432B21', lab: [23, 7, 12] },
+                { id: 'castano-medio', label: 'Castaño medio', hex: '#684733', lab: [34, 9, 17] },
+                { id: 'castano-claro', label: 'Castaño claro', hex: '#8D6949', lab: [47, 9, 22] },
+                { id: 'rubio-oscuro', label: 'Rubio oscuro', hex: '#A88659', lab: [58, 7, 26] },
+                { id: 'rubio', label: 'Rubio', hex: '#CCB07A', lab: [73, 4, 30] },
+                { id: 'rubio-platino', label: 'Rubio platino', hex: '#E6DEC8', lab: [88, 1, 13] },
+                { id: 'pelirrojo', label: 'Pelirrojo / Cobrizo', hex: '#9D462A', lab: [40, 26, 30] },
+                { id: 'caoba', label: 'Caoba / Rojo oscuro', hex: '#632623', lab: [25, 22, 15] },
+                { id: 'canas', label: 'Canas', hex: '#9B9B9E', lab: [64, 0, -1] },
+                { id: 'blanco', label: 'Blanco', hex: '#EBEBEB', lab: [93, 0, 0] }
+            ],
+            ojos: [
+                { id: 'cafe-oscuro', label: 'Café oscuro / Negro', hex: '#2B1D16', lab: [14, 5, 8] },
+                { id: 'cafe-medio', label: 'Café medio', hex: '#543925', lab: [27, 8, 16] },
+                { id: 'avellana', label: 'Café claro / Avellana', hex: '#7D5E38', lab: [41, 7, 22] },
+                { id: 'miel-ambar', label: 'Miel / Ámbar', hex: '#A37733', lab: [52, 9, 34] },
+                { id: 'verde', label: 'Verde', hex: '#4F6D52', lab: [44, -13, 14] },
+                { id: 'gris', label: 'Gris', hex: '#7A838A', lab: [54, -2, -4] },
+                { id: 'azul-claro', label: 'Azul claro', hex: '#77A1C4', lab: [64, -7, -21] },
+                { id: 'azul-oscuro', label: 'Azul oscuro', hex: '#2B4C73', lab: [32, -2, -26] }
+            ],
+            cejas: [
+                { id: 'negro', label: 'Negro', hex: '#1B1B1D', lab: [11, 1, 2] },
+                { id: 'castano-oscuro', label: 'Castaño oscuro', hex: '#3B261D', lab: [20, 6, 10] },
+                { id: 'castano-medio', label: 'Castaño medio', hex: '#5D4030', lab: [30, 8, 15] },
+                { id: 'castano-claro', label: 'Castaño claro', hex: '#866549', lab: [45, 8, 20] },
+                { id: 'rubio', label: 'Rubio', hex: '#B59B6D', lab: [64, 4, 24] },
+                { id: 'rojizo', label: 'Rojizo', hex: '#863D26', lab: [35, 22, 24] },
+                { id: 'canoso', label: 'Canoso', hex: '#949496', lab: [61, 0, -1] }
+            ]
+        };
+
+        const DOCE_SUBESTACIONES = [
+            {
+                id: 'bright-winter', nombre: 'Invierno Brillante (Bright Winter)',
+                temp: 'fria', prof: 'media', int: 'alta', contrasteIdeal: 'alto',
+                descripcion: 'Alto contraste natural y rasgos definidos. Armonizas con tonos puros, profundos y contrastes nítidos entre oscuros y claros.',
+                paleta: [
+                    { nombre: 'Negro Puro', hex: '#141416' }, { nombre: 'Blanco Óptico', hex: '#F7F9FC' },
+                    { nombre: 'Borgoña Profundo', hex: '#6E1426' }, { nombre: 'Azul Índigo', hex: '#232B3F' },
+                    { nombre: 'Azul Cobalto', hex: '#1A4B9C' }, { nombre: 'Fucsia Frío', hex: '#C21E56' },
+                    { nombre: 'Esmeralda Intenso', hex: '#0F6B50' }, { nombre: 'Rojo Cereza', hex: '#A6192E' },
+                    { nombre: 'Gris Carbón', hex: '#3A3A3E' }, { nombre: 'Rosa Hielo', hex: '#E8A6C0' },
+                    { nombre: 'Ciruela', hex: '#4E1D42' }, { nombre: 'Plata Frío', hex: '#B8C0C8' }
+                ]
+            },
+            {
+                id: 'cool-winter', nombre: 'Invierno Frío (Cool / True Winter)',
+                temp: 'fria', prof: 'profunda', int: 'alta', contrasteIdeal: 'alto',
+                descripcion: 'Subtono frío marcado con profundidad oscura. Los azules índigo, borgoñas fríos y grises acero realzan tu claridad facial.',
+                paleta: [
+                    { nombre: 'Índigo Nocturno', hex: '#1F2A44' }, { nombre: 'Borgoña Vino', hex: '#6E1426' },
+                    { nombre: 'Negro Tinta', hex: '#1A1A1A' }, { nombre: 'Azul Lavado Frío', hex: '#7E98B0' },
+                    { nombre: 'Frambuesa', hex: '#9E2447' }, { nombre: 'Blanco Nieve', hex: '#F4F6F8' },
+                    { nombre: 'Gris Pizarra', hex: '#4D535E' }, { nombre: 'Zafiro', hex: '#1E3F78' },
+                    { nombre: 'Rosa Frío', hex: '#C25A7C' }, { nombre: 'Pino Frío', hex: '#194D44' },
+                    { nombre: 'Berenjena', hex: '#3D1E36' }, { nombre: 'Acero', hex: '#8FA5BA' }
+                ]
+            },
+            {
+                id: 'deep-winter', nombre: 'Invierno Profundo (Deep Winter)',
+                temp: 'fria', prof: 'profunda', int: 'alta', contrasteIdeal: 'alto',
+                descripcion: 'Rasgos oscuros, intensos y envolventes. Te favorecen el borgoña, el denim índigo oscuro y el negro estructurado.',
+                paleta: [
+                    { nombre: 'Borgoña Profundo', hex: '#6E1426' }, { nombre: 'Negro Carbón', hex: '#1C1C1F' },
+                    { nombre: 'Azul Índigo', hex: '#232B3F' }, { nombre: 'Granate Oscuro', hex: '#59121C' },
+                    { nombre: 'Verde Bosque', hex: '#1B3B32' }, { nombre: 'Ciruela Oscura', hex: '#3B1932' },
+                    { nombre: 'Gris Grafito', hex: '#3A3A3E' }, { nombre: 'Marfil Frío', hex: '#EAE6DF' },
+                    { nombre: 'Carmesí', hex: '#8E1B2B' }, { nombre: 'Azul Petróleo', hex: '#1A4352' },
+                    { nombre: 'Rosa Borgoña', hex: '#8F3B52' }, { nombre: 'Peltre', hex: '#6E7278' }
+                ]
+            },
+            {
+                id: 'deep-autumn', nombre: 'Otoño Profundo (Deep Autumn)',
+                temp: 'calida', prof: 'profunda', int: 'media', contrasteIdeal: 'medio',
+                descripcion: 'Una armonía de tonos cálidos, profundos y terrosos. Terracota, borgoña cálido, cuero caramelo y marfil crudo potencian tu calidez natural.',
+                paleta: [
+                    { nombre: 'Borgoña Cálido', hex: '#773D35' }, { nombre: 'Terracota', hex: '#B5532F' },
+                    { nombre: 'Cuero Caramelo', hex: '#A8662F' }, { nombre: 'Chocolate', hex: '#4E3224' },
+                    { nombre: 'Oliva Profundo', hex: '#555836' }, { nombre: 'Marfil Cálido', hex: '#E6D5B8' },
+                    { nombre: 'Naranja Quemado', hex: '#C46A2B' }, { nombre: 'Dorado Viejo', hex: '#C9A24A' },
+                    { nombre: 'Caoba', hex: '#6B1F22' }, { nombre: 'Mostaza Tierra', hex: '#9E7B2F' },
+                    { nombre: 'Café Expreso', hex: '#2B211B' }, { nombre: 'Arena Cruda', hex: '#D9C3A8' }
+                ]
+            },
+            {
+                id: 'warm-autumn', nombre: 'Otoño Cálido (Warm / True Autumn)',
+                temp: 'calida', prof: 'media', int: 'media', contrasteIdeal: 'medio',
+                descripcion: 'Predominio dorado y terroso en piel y cabello. Armonizas con terracota, naranja quemado, cuero caramelo y crochet crudo.',
+                paleta: [
+                    { nombre: 'Terracota', hex: '#B5532F' }, { nombre: 'Naranja Quemado', hex: '#C46A2B' },
+                    { nombre: 'Caramelo', hex: '#A8662F' }, { nombre: 'Crochet Crudo', hex: '#E6D5B8' },
+                    { nombre: 'Oliva', hex: '#6D7043' }, { nombre: 'Dorado', hex: '#C9A24A' },
+                    { nombre: 'Cobre', hex: '#9E4B2B' }, { nombre: 'Camel', hex: '#B88B58' },
+                    { nombre: 'Ladrillo', hex: '#8E2A2A' }, { nombre: 'Beige Melocotón', hex: '#D2A68A' },
+                    { nombre: 'Bronce', hex: '#6E4D2E' }, { nombre: 'Crema', hex: '#EFE4CE' }
+                ]
+            },
+            {
+                id: 'soft-autumn', nombre: 'Otoño Suave (Soft Autumn)',
+                temp: 'calida', prof: 'media', int: 'baja', contrasteIdeal: 'bajo',
+                descripcion: 'Transiciones suaves y armoniosas entre piel, ojos y cabello. Los encajes beige, rosa palo, arena y denim lavado suave te favorecen.',
+                paleta: [
+                    { nombre: 'Encaje Beige', hex: '#D9C3A8' }, { nombre: 'Rosa Palo', hex: '#C47A76' },
+                    { nombre: 'Beige Melocotón', hex: '#D2A68A' }, { nombre: 'Arena Blanqueada', hex: '#B9AA8C' },
+                    { nombre: 'Salvia Suave', hex: '#7E8A74' }, { nombre: 'Terracota Suave', hex: '#B36A54' },
+                    { nombre: 'Taupe Cálido', hex: '#8A7968' }, { nombre: 'Crema Crudo', hex: '#E6D5B8' },
+                    { nombre: 'Caramelo Suave', hex: '#A87852' }, { nombre: 'Oliva Grisáceo', hex: '#6F7058' },
+                    { nombre: 'Cacao Claro', hex: '#6E5041' }, { nombre: 'Dorado Mate', hex: '#C2A368' }
+                ]
+            },
+            {
+                id: 'soft-summer', nombre: 'Verano Suave (Soft Summer)',
+                temp: 'fria', prof: 'media', int: 'baja', contrasteIdeal: 'bajo',
+                descripcion: 'Coloración delicada y matizada. Te armonizan el denim azul lavado, rosa empolvado, gris humo y encajes neutros.',
+                paleta: [
+                    { nombre: 'Azul Lavado', hex: '#8FA5BA' }, { nombre: 'Rosa Empolvado', hex: '#D49EB2' },
+                    { nombre: 'Gris Niebla', hex: '#9AA1A8' }, { nombre: 'Malva Suave', hex: '#946B7A' },
+                    { nombre: 'Denim Medio', hex: '#7E98B0' }, { nombre: 'Arena Neutra', hex: '#D4C8B8' },
+                    { nombre: 'Azul Grisáceo', hex: '#687C8E' }, { nombre: 'Rosa Palo', hex: '#C47A76' },
+                    { nombre: 'Carbón Suave', hex: '#4A4B50' }, { nombre: 'Lavanda Gris', hex: '#9D96AD' },
+                    { nombre: 'Blanco Roto', hex: '#F0ECE6' }, { nombre: 'Cacao Frío', hex: '#6B5858' }
+                ]
+            },
+            {
+                id: 'cool-summer', nombre: 'Verano Frío (Cool / True Summer)',
+                temp: 'fria', prof: 'media', int: 'media', contrasteIdeal: 'medio',
+                descripcion: 'Subtono frío sereno y luminoso. El denim azul lavado, los rosas fríos y los tonos borgoña suaves iluminan tu rostro.',
+                paleta: [
+                    { nombre: 'Azul Lavado', hex: '#8FA5BA' }, { nombre: 'Rosa Pretina', hex: '#E8A6C0' },
+                    { nombre: 'Azul Denim', hex: '#7E98B0' }, { nombre: 'Frambuesa Suave', hex: '#A84262' },
+                    { nombre: 'Gris Perla', hex: '#C4C9CE' }, { nombre: 'Lavanda', hex: '#9B8EB8' },
+                    { nombre: 'Azul Pizarra', hex: '#526A82' }, { nombre: 'Blanco Suave', hex: '#F5F5F7' },
+                    { nombre: 'Ciruela Suave', hex: '#7A425E' }, { nombre: 'Menta Fría', hex: '#8AB5AC' },
+                    { nombre: 'Peltre Claro', hex: '#7C7F85' }, { nombre: 'Borgoña Suave', hex: '#8A3346' }
+                ]
+            },
+            {
+                id: 'light-summer', nombre: 'Verano Claro (Light Summer)',
+                temp: 'fria', prof: 'clara', int: 'baja', contrasteIdeal: 'bajo',
+                descripcion: 'Rasgos claros y etéreos. Las prendas luminosas en azul lavado, encaje claro y rosa pastel mantienen tu frescura.',
+                paleta: [
+                    { nombre: 'Azul Cielo Lavado', hex: '#9FB6CC' }, { nombre: 'Rosa Pastel', hex: '#E8A6C0' },
+                    { nombre: 'Marfil Claro', hex: '#F2EDE4' }, { nombre: 'Gris Claro', hex: '#CFD4D9' },
+                    { nombre: 'Aqua Suave', hex: '#9AC4C2' }, { nombre: 'Lavanda Clara', hex: '#B8AED1' },
+                    { nombre: 'Denim Claro', hex: '#8AA3BC' }, { nombre: 'Rosa Nube', hex: '#E6BDCB' },
+                    { nombre: 'Arena Clara', hex: '#DDD2C3' }, { nombre: 'Azul Medio', hex: '#6E8BA6' },
+                    { nombre: 'Taupe Frío', hex: '#998F8C' }, { nombre: 'Blanco Natural', hex: '#FAFAFA' }
+                ]
+            },
+            {
+                id: 'light-spring', nombre: 'Primavera Clara (Light Spring)',
+                temp: 'calida', prof: 'clara', int: 'media', contrasteIdeal: 'bajo',
+                descripcion: 'Luminosidad cálida y ligera. Los encajes beige melocotón, crochet crudo y detalles dorados resaltan tu brillo.',
+                paleta: [
+                    { nombre: 'Beige Melocotón', hex: '#D2A68A' }, { nombre: 'Crochet Crudo', hex: '#E6D5B8' },
+                    { nombre: 'Dorado Claro', hex: '#D9B664' }, { nombre: 'Coral Suave', hex: '#E0836E' },
+                    { nombre: 'Marfil Cálido', hex: '#F7EFE0' }, { nombre: 'Azul Claro Cálido', hex: '#8FB4C4' },
+                    { nombre: 'Arena Dorada', hex: '#D9C3A8' }, { nombre: 'Verde Manzana Suave', hex: '#9BB878' },
+                    { nombre: 'Durazno', hex: '#E8B294' }, { nombre: 'Caramelo Claro', hex: '#C48B5A' },
+                    { nombre: 'Rosa Cálido', hex: '#E39B96' }, { nombre: 'Crema', hex: '#FAF4E8' }
+                ]
+            },
+            {
+                id: 'warm-spring', nombre: 'Primavera Cálida (Warm / True Spring)',
+                temp: 'calida', prof: 'media', int: 'alta', contrasteIdeal: 'medio',
+                descripcion: 'Calidez vibrante y dorada. El terracota luminoso, dorado metálico, caramelo y crochet crudo te dan vitalidad.',
+                paleta: [
+                    { nombre: 'Dorado Solar', hex: '#C9A24A' }, { nombre: 'Terracota Vivo', hex: '#C45B33' },
+                    { nombre: 'Naranja Cálido', hex: '#D47231' }, { nombre: 'Crochet Crudo', hex: '#E6D5B8' },
+                    { nombre: 'Caramelo Dorado', hex: '#B57438' }, { nombre: 'Coral', hex: '#D96452' },
+                    { nombre: 'Verde Hoja', hex: '#6F8F45' }, { nombre: 'Marfil', hex: '#F5EBD6' },
+                    { nombre: 'Beige Melocotón', hex: '#D2A68A' }, { nombre: 'Turquesa Cálido', hex: '#4B969E' },
+                    { nombre: 'Miel', hex: '#BA883C' }, { nombre: 'Rojo Tomate', hex: '#B83728' }
+                ]
+            },
+            {
+                id: 'bright-spring', nombre: 'Primavera Brillante (Bright Spring)',
+                temp: 'calida', prof: 'media', int: 'alta', contrasteIdeal: 'alto',
+                descripcion: 'Rasgos claros y contrastantes con calidez. Te favorecen combinaciones con negro, terracota saturado, dorado y blanco limpio.',
+                paleta: [
+                    { nombre: 'Terracota Saturado', hex: '#BF4926' }, { nombre: 'Negro Contraste', hex: '#1A1A1A' },
+                    { nombre: 'Dorado Brillante', hex: '#D4AC48' }, { nombre: 'Blanco Cálido', hex: '#FAF6EE' },
+                    { nombre: 'Rojo Coral', hex: '#C9382E' }, { nombre: 'Azul Vivo', hex: '#2B6CB0' },
+                    { nombre: 'Verde Esmeralda Cálido', hex: '#237A57' }, { nombre: 'Naranja', hex: '#D96B27' },
+                    { nombre: 'Rosa Vivo', hex: '#D65C7A' }, { nombre: 'Crema', hex: '#EFE3CC' },
+                    { nombre: 'Caramelo', hex: '#A8662F' }, { nombre: 'Índigo Claro', hex: '#34476E' }
+                ]
+            }
+        ];
+
+        function hexToRgb(hex) {
+            const clean = hex.replace('#', '').trim();
+            const num = parseInt(clean, 16);
+            return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+        }
+
+        function srgbToLab(r8, g8, b8) {
+            const lin = (v) => {
+                const c = v / 255;
+                return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            };
+            const r = lin(r8), g = lin(g8), b = lin(b8);
+            const x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
+            const y = (r * 0.2126729 + g * 0.7151522 + b * 0.072175) / 1.0;
+            const z = (r * 0.0193339 + g * 0.119192 + b * 0.9503041) / 1.08883;
+
+            const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+            const fx = f(x), fy = f(y), fz = f(z);
+            return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+        }
+
+        function deltaE2000(lab1, lab2) {
+            const [L1, a1, b1] = lab1;
+            const [L2, a2, b2] = lab2;
+            const avgL = (L1 + L2) / 2;
+            const C1 = Math.hypot(a1, b1);
+            const C2 = Math.hypot(a2, b2);
+            const avgC = (C1 + C2) / 2;
+            const G = 0.5 * (1 - Math.sqrt(Math.pow(avgC, 7) / (Math.pow(avgC, 7) + Math.pow(25, 7))));
+            const a1p = (1 + G) * a1;
+            const a2p = (1 + G) * a2;
+            const C1p = Math.hypot(a1p, b1);
+            const C2p = Math.hypot(a2p, b2);
+            const avgCp = (C1p + C2p) / 2;
+            const h1p = ((Math.atan2(b1, a1p) * 180) / Math.PI + 360) % 360;
+            const h2p = ((Math.atan2(b2, a2p) * 180) / Math.PI + 360) % 360;
+            let dhp = h2p - h1p;
+            if (Math.abs(dhp) > 180) dhp += dhp > 0 ? -360 : 360;
+            const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin((dhp * Math.PI) / 360);
+            const dLp = L2 - L1;
+            const dCp = C2p - C1p;
+            let avgHp = (h1p + h2p) / 2;
+            if (Math.abs(h1p - h2p) > 180) avgHp += avgHp < 180 ? 180 : -180;
+            const T =
+                1 -
+                0.17 * Math.cos(((avgHp - 30) * Math.PI) / 180) +
+                0.24 * Math.cos((2 * avgHp * Math.PI) / 180) +
+                0.32 * Math.cos(((3 * avgHp + 6) * Math.PI) / 180) -
+                0.2 * Math.cos(((4 * avgHp - 63) * Math.PI) / 180);
+            const SL = 1 + (0.015 * Math.pow(avgL - 50, 2)) / Math.sqrt(20 + Math.pow(avgL - 50, 2));
+            const SC = 1 + 0.045 * avgCp;
+            const SH = 1 + 0.015 * avgCp * T;
+            const dTheta = 30 * Math.exp(-Math.pow((avgHp - 275) / 25, 2));
+            const RC = 2 * Math.sqrt(Math.pow(avgCp, 7) / (Math.pow(avgCp, 7) + Math.pow(25, 7)));
+            const RT = -RC * Math.sin((2 * dTheta * Math.PI) / 180);
+            return Math.sqrt(
+                Math.pow(dLp / SL, 2) +
+                Math.pow(dCp / SC, 2) +
+                Math.pow(dHp / SH, 2) +
+                RT * (dCp / SC) * (dHp / SH)
+            );
+        }
+
+        function nearestFacialCategory(lab, categories) {
+            let best = categories[0];
+            let minD = Infinity;
+            for (const cat of categories) {
+                if (!cat.lab) continue;
+                const d = deltaE2000(lab, cat.lab);
+                if (d < minD) {
+                    minD = d;
+                    best = cat;
+                }
+            }
+            return best;
+        }
+
+        let colorimetryState = {
+            piel: 'media-triguena',
+            subtono: 'no-se',
+            cabello: 'castano-oscuro',
+            ojos: 'cafe-oscuro',
+            cejas: 'castano-oscuro',
+            colorNatural: 'si',
+            quizMetal: '',
+            quizVenas: '',
+            quizSol: '',
+            wheelRotationDeg: 0,
+            consentimientoCamara: false,
+            camaraActiva: false,
+            fotoCapturadaDataUrl: null,
+            mostrarConfirmacionCamara: false,
+            confianza: 'Alta'
+        };
+
+        let activeMediaStream = null;
+
+        function calcularDiagnosticoColorimetria() {
+            const piel = CATEGORIAS_FACIALES.piel.find(c => c.id === colorimetryState.piel) || CATEGORIAS_FACIALES.piel[3];
+            const cabello = CATEGORIAS_FACIALES.cabello.find(c => c.id === colorimetryState.cabello) || CATEGORIAS_FACIALES.cabello[2];
+            const ojos = CATEGORIAS_FACIALES.ojos.find(c => c.id === colorimetryState.ojos) || CATEGORIAS_FACIALES.ojos[0];
+            const cejas = CATEGORIAS_FACIALES.cejas.find(c => c.id === colorimetryState.cejas) || CATEGORIAS_FACIALES.cejas[1];
+
+            const ls = [piel.lab[0], cabello.lab[0], ojos.lab[0], cejas.lab[0]];
+            const maxL = Math.max(...ls);
+            const minL = Math.min(...ls);
+            const amplitudC = Math.round(maxL - minL);
+            const diffPielCabello = Math.abs(piel.lab[0] - cabello.lab[0]);
+            const diffPielCejas = Math.abs(piel.lab[0] - cejas.lab[0]);
+            const scoreContraste = 0.55 * amplitudC + 0.30 * diffPielCabello + 0.15 * diffPielCejas;
+
+            const contraste = scoreContraste >= 50 ? 'alto' : scoreContraste >= 28 ? 'medio' : 'bajo';
+            const nivelContraste = contraste === 'alto' ? 'Alto' : contraste === 'medio' ? 'Medio' : 'Bajo';
+
+            const profL = piel.lab[0] * 0.35 + cabello.lab[0] * 0.35 + ojos.lab[0] * 0.15 + cejas.lab[0] * 0.15;
+            const prof = profL < 38 ? 'profunda' : profL <= 60 ? 'media' : 'clara';
+            const nivelProfundidad = prof === 'profunda' ? 'Profunda' : prof === 'media' ? 'Media' : 'Clara';
+
+            let temp = 'neutra';
+            let cercaNeutra = false;
+            if (colorimetryState.subtono !== 'no-se') {
+                if (colorimetryState.subtono === 'calido') temp = 'calida';
+                else if (colorimetryState.subtono === 'frio') temp = 'fria';
+                else { temp = 'neutra'; cercaNeutra = true; }
+            } else {
+                const warmIdx = piel.lab[2] - piel.lab[1] * 0.65 + (cabello.lab[2] - cabello.lab[1] * 0.4) * 0.5;
+                if (warmIdx > 11.5) temp = 'calida';
+                else if (warmIdx < 6.5) temp = 'fria';
+                else { temp = 'neutra'; cercaNeutra = true; }
+            }
+
+            if (cercaNeutra) {
+                let cal = 0, fri = 0;
+                if (colorimetryState.quizMetal === 'oro') cal++;
+                if (colorimetryState.quizMetal === 'plata') fri++;
+                if (colorimetryState.quizVenas === 'verde') cal++;
+                if (colorimetryState.quizVenas === 'azul') fri++;
+                if (colorimetryState.quizSol === 'broncea') cal++;
+                if (colorimetryState.quizSol === 'quema') fri++;
+                if (cal > fri) temp = 'calida';
+                else if (fri > cal) temp = 'fria';
+            }
+
+            // Aplicar también respuestas explícitas del cuestionario de afinación si la usuaria las selecciona
+            let quizCal = 0, quizFri = 0;
+            if (colorimetryState.quizMetal === 'oro') quizCal++;
+            if (colorimetryState.quizMetal === 'plata') quizFri++;
+            if (colorimetryState.quizVenas === 'verde') quizCal++;
+            if (colorimetryState.quizVenas === 'azul') quizFri++;
+            if (colorimetryState.quizSol === 'broncea') quizCal++;
+            if (colorimetryState.quizSol === 'quema') quizFri++;
+
+            if (quizCal > 0 || quizFri > 0) {
+                if (quizCal > quizFri) temp = 'calida';
+                else if (quizFri > quizCal) temp = 'fria';
+                else temp = 'neutra';
+            }
+
+            const temperaturaTexto = temp === 'calida' ? 'Cálida' : temp === 'fria' ? 'Fría' : 'Neutra / Oliva';
+            const cromaOjos = Math.hypot(ojos.lab[1], ojos.lab[2]);
+            const intensidad = contraste === 'alto' || cromaOjos > 18 ? 'alta' : prof === 'clara' && contraste === 'bajo' ? 'baja' : 'media';
+            const intensidadTexto = intensidad === 'alta' ? 'Brillante / Alta' : intensidad === 'media' ? 'Equilibrada / Media' : 'Suave / Empolvada';
+
+            const ranked = DOCE_SUBESTACIONES.map(sub => {
+                let score = 0;
+                if (sub.temp === temp) score += 42;
+                else if (temp === 'neutra') score += 24;
+
+                if (sub.prof === prof) score += 28;
+                else if (sub.prof === 'media' || prof === 'media') score += 14;
+
+                if (sub.int === intensidad) score += 16;
+                if (sub.contrasteIdeal === contraste) score += 14;
+                else if (sub.contrasteIdeal === 'medio' || contraste === 'medio') score += 7;
+
+                return { sub, score };
+            }).sort((a, b) => b.score - a.score);
+
+            return {
+                principal: ranked[0].sub,
+                secundaria: ranked[1].sub,
+                nivelContraste,
+                contraste,
+                temperaturaTexto,
+                temp,
+                nivelProfundidad,
+                prof,
+                intensidadTexto,
+                amplitudC,
+                cercaNeutra,
+                confianza: colorimetryState.confianza,
+                labMuestras: { piel, cabello, ojos, cejas }
+            };
+        }
+
+        function generarRecomendacionesCatalogo(diag) {
+            const paletaLabs = diag.principal.paleta.map(p => {
+                const [r, g, b] = hexToRgb(p.hex);
+                return { nombre: p.nombre, hex: p.hex, lab: srgbToLab(r, g, b) };
+            });
+
+            const piezasEvaluadas = CATALOGO_PIEZAS.map(pieza => {
+                let minDelta = Infinity;
+                let colorPaletaAfin = paletaLabs[0].nombre;
+
+                for (const col of pieza.colores) {
+                    const [r, g, b] = hexToRgb(col.hex);
+                    const cLab = srgbToLab(r, g, b);
+                    for (const p of paletaLabs) {
+                        const d = deltaE2000(cLab, p.lab);
+                        if (d < minDelta) {
+                            minDelta = d;
+                            colorPaletaAfin = p.nombre;
+                        }
+                    }
+                }
+
+                let compatibilidad = Math.max(0, Math.round(100 - minDelta * 1.4));
+                const tieneDenimFrio = pieza.colores.some(c => ['#8FA5BA', '#7E98B0', '#8AA3BC'].includes(c.hex));
+                const tieneIndigoNegro = pieza.colores.some(c => ['#232B3F', '#1A1A1A', '#2B2A26', '#3A3A3E'].includes(c.hex));
+                if (tieneDenimFrio && (diag.temp === 'fria' || diag.temp === 'neutra')) compatibilidad += 12;
+                if (tieneIndigoNegro && (diag.prof === 'profunda' || diag.contraste === 'alto')) compatibilidad += 14;
+                compatibilidad = Math.min(99, compatibilidad);
+
+                const look = CATALOGO_LOOKS.find(l => l.id === pieza.lookId);
+                const frase = `Armoniza con tu perfil ${diag.principal.nombre.split(' (')[0]} y contraste ${diag.nivelContraste.toLowerCase()}, conectando con el tono ${colorPaletaAfin.toLowerCase()} de tu paleta.`;
+
+                return { pieza, look, compatibilidad, colorPaletaAfin, frase };
+            }).sort((a, b) => b.compatibilidad - a.compatibilidad);
+
+            // Top 5 piezas sin repetir grupoDiseno
+            const topPiezas = [];
+            const gruposUsados = new Set();
+            for (const item of piezasEvaluadas) {
+                if (item.pieza.grupoDiseno) {
+                    if (gruposUsados.has(item.pieza.grupoDiseno)) continue;
+                    gruposUsados.add(item.pieza.grupoDiseno);
+                }
+                topPiezas.push(item);
+                if (topPiezas.length >= 5) break;
+            }
+
+            // Top 3 Looks
+            const topLooks = CATALOGO_LOOKS.map(look => {
+                const items = look.piezasIds.map(id => piezasEvaluadas.find(p => p.pieza.id === id));
+                const scoreLook = Math.round((items[0].compatibilidad + items[1].compatibilidad) / 2);
+                return {
+                    look,
+                    scoreLook,
+                    frase: `Combina ${items[0].pieza.nombre.toLowerCase()} y ${items[1].pieza.nombre.toLowerCase()} en equilibrio con tu contraste ${diag.nivelContraste.toLowerCase()}.`
+                };
+            }).sort((a, b) => b.scoreLook - a.scoreLook).slice(0, 3);
+
+            return { topLooks, topPiezas };
+        }
+
+        function buildChromaticWheelSvg(paleta, rotationDeg) {
+            const cx = 200, cy = 200, rOuter = 192, rInner = 140;
+            const n = paleta.length;
+            const paths = paleta.map((sw, i) => {
+                const a1 = ((i * 360) / n - 90) * (Math.PI / 180);
+                const a2 = (((i + 1) * 360) / n - 90) * (Math.PI / 180);
+                const x1o = cx + rOuter * Math.cos(a1), y1o = cy + rOuter * Math.sin(a1);
+                const x2o = cx + rOuter * Math.cos(a2), y2o = cy + rOuter * Math.sin(a2);
+                const x2i = cx + rInner * Math.cos(a2), y2i = cy + rInner * Math.sin(a2);
+                const x1i = cx + rInner * Math.cos(a1), y1i = cy + rInner * Math.sin(a1);
+                const d = `M ${x1o} ${y1o} A ${rOuter} ${rOuter} 0 0 1 ${x2o} ${y2o} L ${x2i} ${y2i} A ${rInner} ${rInner} 0 0 0 ${x1i} ${y1i} Z`;
+                return `<path d="${d}" fill="${sw.hex}" stroke="#0A0A0A" stroke-width="1.2"><title>${sw.nombre} (${sw.hex})</title></path>`;
+            }).join('');
+
+            return `
+                <svg viewBox="0 0 400 400" class="w-full h-full chromatic-wheel-ring" style="transform: rotate(${rotationDeg}deg);" aria-hidden="true">
+                    ${paths}
+                </svg>
+            `;
+        }
+
+        function renderSelectConSwatch(campo, label, opciones, valorActual) {
+            const obj = opciones.find(o => o.id === valorActual) || opciones[0];
+            return `
+                <div>
+                    <label for="col-sel-${campo}" class="block font-mono-tech text-[10px] uppercase tracking-wider font-bold mb-1.5">
+                        ${label}
+                    </label>
+                    <div class="flex items-center border border-black bg-white px-2.5">
+                        <span class="w-4 h-4 border border-black shrink-0" style="background-color: ${obj.hex};"></span>
+                        <select id="col-sel-${campo}" onchange="updateColorimetryField('${campo}', this.value)"
+                            class="w-full bg-transparent text-black px-2 py-2.5 text-xs font-medium border-0 focus:outline-none">
+                            ${opciones.map(o => `<option value="${o.id}" ${o.id === valorActual ? 'selected' : ''}>${o.label}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderColorimetryView() {
+            const diag = calcularDiagnosticoColorimetria();
+            const recs = generarRecomendacionesCatalogo(diag);
+            const { piel: pielObj, cabello: cabObj, ojos: ojosObj } = diag.labMuestras;
+
+            const root = document.getElementById('app-root');
+            root.innerHTML = `
+                <section id="colorimetry-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-16 space-y-10">
+                    <!-- Encabezado -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black pb-6">
+                        <div class="space-y-2">
+                            <span class="bg-[#0A0A0A] text-white font-mono-tech px-3 py-1 text-[11px] tracking-[0.22em] uppercase">
+                                ASESORÍA DE IMAGEN — CIELAB (D65) & ΔE2000
+                            </span>
+                            <h1 class="font-editorial text-4xl sm:text-6xl font-semibold text-[#0A0A0A]">
+                                Test de Colorimetría Personal
+                            </h1>
+                            <p class="text-xs sm:text-sm text-[#0A0A0A] max-w-2xl leading-relaxed">
+                                Las estaciones son una herramienta de asesoría de imagen, no un diagnóstico científico. El análisis ocurre 100% en tu navegador; ninguna imagen se sube ni se guarda.
+                            </p>
+                        </div>
+                        <button type="button" onclick="navigateToView('home')" class="btn-secondary px-4 py-2.5 text-xs uppercase tracking-widest font-semibold self-start">
+                            ← Volver al inicio
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        
+                        <!-- IZQUIERDA (6 cols): VISOR CIRCULAR CON RUEDA DE 12 SWATCHES + CÁMARA REAL EN VIVO -->
+                        <div class="lg:col-span-6 border border-black bg-white p-6 sm:p-8 flex flex-col items-center space-y-6">
+                            <div class="w-full flex items-center justify-between border-b border-black/15 pb-3">
+                                <span class="font-mono-tech text-xs uppercase tracking-[0.18em] font-bold">Rueda Cromática (12 Swatches)</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="rotateColorWheel(-30)" class="btn-frameless px-2 py-1 text-base font-bold" title="Girar rueda izquierda">↺</button>
+                                    <button type="button" onclick="rotateColorWheel(30)" class="btn-frameless px-2 py-1 text-base font-bold" title="Girar rueda derecha">↻</button>
+                                    <span class="bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-1 text-[11px] font-bold uppercase">
+                                        Contraste ${diag.nivelContraste}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Marco circular rodeado por los 12 swatches orbitando alrededor del rostro -->
+                            <div class="relative w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] flex items-center justify-center my-1">
+                                ${buildChromaticWheelSvg(diag.principal.paleta, colorimetryState.wheelRotationDeg)}
+
+                                <div class="absolute w-[186px] h-[186px] sm:w-[244px] sm:h-[244px] rounded-full overflow-hidden border-2 border-black bg-[#F5F4F0] flex items-center justify-center z-10">
+                                    <video id="colorimetry-video" autoplay playsinline muted class="hidden w-full h-full object-cover scale-x-[-1]"></video>
+                                    <canvas id="colorimetry-canvas" class="hidden" width="240" height="240"></canvas>
+
+                                    ${colorimetryState.fotoCapturadaDataUrl ? `
+                                        <img src="${colorimetryState.fotoCapturadaDataUrl}" alt="Rostro analizado" class="w-full h-full object-cover scale-x-[-1]">
+                                    ` : `
+                                        <div id="colorimetry-avatar-svg" class="w-full h-full flex flex-col items-center justify-center text-center p-5 bg-white text-[#0A0A0A]">
+                                            <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] px-2 py-0.5 bg-[#0A0A0A] text-white mb-2">
+                                                ${diag.principal.nombre.split(' (')[0]}
+                                            </span>
+                                            <p class="font-editorial italic text-lg sm:text-xl leading-snug">
+                                                Contraste ${diag.nivelContraste}
+                                            </p>
+                                            <p class="font-mono-tech text-[10px] text-[#0A0A0A]/75 mt-1.5">
+                                                Activa la cámara o ajusta tus rasgos
+                                            </p>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+
+                            <!-- Controles de Cámara Real en Vivo -->
+                            <div class="w-full space-y-3 border-t border-black/15 pt-4">
+                                <label class="flex items-start gap-2.5 text-xs text-[#0A0A0A] cursor-pointer">
+                                    <input type="checkbox" ${colorimetryState.consentimientoCamara ? 'checked' : ''}
+                                        onchange="toggleCameraConsent(this.checked)"
+                                        class="mt-0.5 w-4 h-4 accent-[#6E1426] border border-black">
+                                    <span>Acepto encender mi cámara para analizar mis rasgos localmente en el navegador (luz natural indirecta, sin filtros ni maquillaje pesado).</span>
+                                </label>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <button id="btn-cam-open" type="button" onclick="iniciarCamaraColorimetria()"
+                                        ${!colorimetryState.consentimientoCamara ? 'disabled' : ''}
+                                        class="btn-primary flex-1 py-3 px-4 text-xs tracking-[0.18em] uppercase font-semibold">
+                                        Encender cámara
+                                    </button>
+                                    <button id="btn-cam-capture" type="button" onclick="capturarYAnalizarRostro()"
+                                        class="hidden btn-primary is-active flex-1 py-3 px-4 text-xs tracking-[0.18em] uppercase font-bold">
+                                        Capturar y analizar rostro
+                                    </button>
+                                    <button id="btn-cam-stop" type="button" onclick="detenerCamaraColorimetria()"
+                                        class="hidden btn-secondary py-3 px-3 text-xs uppercase tracking-wider">
+                                        Apagar
+                                    </button>
+                                </div>
+                                <p id="cam-feedback-msg" class="text-xs text-[#0A0A0A] font-medium"></p>
+                            </div>
+                        </div>
+
+                        <!-- DERECHA (6 cols): PANEL DE CALIBRACIÓN MANUAL ("MATRIZ DE CONTRASTE") -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="border border-black bg-white p-6 sm:p-8 space-y-6">
+                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black pb-4">
+                                    <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#0A0A0A]">
+                                        1. Calibra tus facciones (o usa la cámara)
+                                    </h2>
+                                    <span class="bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase">
+                                        MATRIZ DE CONTRASTE
+                                    </span>
+                                </div>
+
+                                ${colorimetryState.mostrarConfirmacionCamara ? `
+                                    <div class="bg-[#0A0A0A] text-white border border-black p-4 text-xs space-y-1">
+                                        <p class="font-mono-tech font-bold uppercase tracking-wider">Esto es lo que detectamos (CIELAB D65 / ΔE2000)</p>
+                                        <p>Confirma o ajusta los menús de abajo si la iluminación modificó algún tono natural.</p>
+                                    </div>
+                                ` : ''}
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                                    ${renderSelectConSwatch('piel', 'Tono de piel', CATEGORIAS_FACIALES.piel, colorimetryState.piel)}
+                                    ${renderSelectConSwatch('subtono', 'Subtono', CATEGORIAS_FACIALES.subtono, colorimetryState.subtono)}
+                                    ${renderSelectConSwatch('cabello', 'Color de cabello', CATEGORIAS_FACIALES.cabello, colorimetryState.cabello)}
+                                    ${renderSelectConSwatch('ojos', 'Color de ojos', CATEGORIAS_FACIALES.ojos, colorimetryState.ojos)}
+                                    ${renderSelectConSwatch('cejas', 'Color de cejas', CATEGORIAS_FACIALES.cejas, colorimetryState.cejas)}
+
+                                    <div>
+                                        <label class="block font-mono-tech text-[10px] uppercase tracking-wider font-bold mb-1.5">
+                                            ¿Color natural de cabello y cejas?
+                                        </label>
+                                        <select onchange="updateColorimetryField('colorNatural', this.value)"
+                                            class="w-full border border-black bg-white text-black px-3 py-2.5 text-xs font-medium">
+                                            <option value="si" ${colorimetryState.colorNatural === 'si' ? 'selected' : ''}>Sí, es mi tono natural</option>
+                                            <option value="no" ${colorimetryState.colorNatural === 'no' ? 'selected' : ''}>No (elegí mi tono natural arriba)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="border border-black bg-[#F5F4F0] p-4 space-y-3">
+                                    <p class="font-mono-tech text-[11px] uppercase tracking-wider font-bold text-[#0A0A0A]">
+                                        Afinación de subtono y contraste (actualiza tu identidad cromática):
+                                    </p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                        <div>
+                                            <label class="block text-[10px] font-bold mb-1">1. ¿Oro o plata?</label>
+                                            <select onchange="updateColorimetryField('quizMetal', this.value)" class="w-full border border-black bg-white px-2 py-2">
+                                                <option value="">Según medición</option>
+                                                <option value="plata" ${colorimetryState.quizMetal === 'plata' ? 'selected' : ''}>Plata / oro blanco</option>
+                                                <option value="oro" ${colorimetryState.quizMetal === 'oro' ? 'selected' : ''}>Oro amarillo</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold mb-1">2. Color de venas</label>
+                                            <select onchange="updateColorimetryField('quizVenas', this.value)" class="w-full border border-black bg-white px-2 py-2">
+                                                <option value="">Según medición</option>
+                                                <option value="azul" ${colorimetryState.quizVenas === 'azul' ? 'selected' : ''}>Azuladas / violetas</option>
+                                                <option value="verde" ${colorimetryState.quizVenas === 'verde' ? 'selected' : ''}>Verdosas / oliva</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold mb-1">3. Reacción al sol</label>
+                                            <select onchange="updateColorimetryField('quizSol', this.value)" class="w-full border border-black bg-white px-2 py-2">
+                                                <option value="">Según medición</option>
+                                                <option value="quema" ${colorimetryState.quizSol === 'quema' ? 'selected' : ''}>Se enrojece fácil</option>
+                                                <option value="broncea" ${colorimetryState.quizSol === 'broncea' ? 'selected' : ''}>Se broncea fácil</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chips de perfiles rápidos -->
+                                <div class="space-y-2 pt-2 border-t border-black/15">
+                                    <p class="font-mono-tech text-[11px] uppercase tracking-wider font-bold">Probar perfiles rápidos:</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" onclick="aplicarPerfilPreset('porcelana','frio','negro','azul-claro','negro')" class="btn-secondary px-3 py-1.5 text-[11px] font-medium">
+                                            Piel pálida + pelo oscuro + ojos azules
+                                        </button>
+                                        <button type="button" onclick="aplicarPerfilPreset('media-triguena','neutro','castano-oscuro','cafe-oscuro','castano-oscuro')" class="btn-secondary px-3 py-1.5 text-[11px] font-medium">
+                                            Trigueña + castaño oscuro
+                                        </button>
+                                        <button type="button" onclick="aplicarPerfilPreset('morena','calido','castano-medio','miel-ambar','castano-medio')" class="btn-secondary px-3 py-1.5 text-[11px] font-medium">
+                                            Morena cálida + ojos miel
+                                        </button>
+                                        <button type="button" onclick="aplicarPerfilPreset('clara','calido','rubio','verde','castano-claro')" class="btn-secondary px-3 py-1.5 text-[11px] font-medium">
+                                            Clara dorada + rubio medio
+                                        </button>
+                                        <button type="button" onclick="aplicarPerfilPreset('media-triguena','oliva','castano-muy-oscuro','cafe-oscuro','negro')" class="btn-secondary px-3 py-1.5 text-[11px] font-medium">
+                                            Oliva media + ojos café
+                                        </button>
+                                        <button type="button" onclick="aplicarPerfilPreset('oscura','frio','negro','cafe-oscuro','negro')" class="btn-secondary px-3 py-1.5 text-[11px] font-medium">
+                                            Piel profunda + cabello negro
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RESULTADOS: TU IDENTIDAD CROMÁTICA Y PALETA DE 12 COLORES -->
+                    <div class="border border-black bg-white p-6 sm:p-10 space-y-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-black pb-6">
+                            <div>
+                                <p class="font-mono-tech text-xs uppercase tracking-[0.22em] font-bold">TU IDENTIDAD CROMÁTICA</p>
+                                <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#0A0A0A] mt-1">
+                                    ${diag.principal.nombre}
+                                </h2>
+                                <p class="text-xs text-[#0A0A0A] mt-1">
+                                    Segunda subestación cercana: <strong>${diag.secundaria.nombre}</strong> · Confianza: <strong>${diag.confianza}</strong> · Amplitud C = max(L*) − min(L*): <strong>${diag.amplitudC}</strong>
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                                <div class="border border-black p-3 bg-[#0A0A0A] text-white">
+                                    <span class="block font-mono-tech text-[10px] uppercase tracking-wider text-white/80">Contraste</span>
+                                    <strong class="text-sm">${diag.nivelContraste}</strong>
+                                </div>
+                                <div class="border border-black p-3 bg-white text-[#0A0A0A]">
+                                    <span class="block font-mono-tech text-[10px] uppercase tracking-wider">Temperatura</span>
+                                    <strong class="text-sm">${diag.temperaturaTexto}</strong>
+                                </div>
+                                <div class="border border-black p-3 bg-white text-[#0A0A0A]">
+                                    <span class="block font-mono-tech text-[10px] uppercase tracking-wider">Profundidad</span>
+                                    <strong class="text-sm">${diag.nivelProfundidad}</strong>
+                                </div>
+                                <div class="border border-black p-3 bg-white text-[#0A0A0A]">
+                                    <span class="block font-mono-tech text-[10px] uppercase tracking-wider">Intensidad</span>
+                                    <strong class="text-sm">${diag.intensidadTexto}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-base text-[#0A0A0A] max-w-3xl leading-relaxed">
+                            ${diag.principal.descripcion}
+                        </p>
+
+                        <!-- Lectura matemática CIELAB -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-tech text-[11px]">
+                            <div class="border border-black/25 p-3 bg-[#F5F4F0]">
+                                <span class="block font-bold">PIEL</span>
+                                L* ${diag.labMuestras.piel.lab[0]} · a* ${diag.labMuestras.piel.lab[1]} · b* ${diag.labMuestras.piel.lab[2]}
+                            </div>
+                            <div class="border border-black/25 p-3 bg-[#F5F4F0]">
+                                <span class="block font-bold">CABELLO</span>
+                                L* ${diag.labMuestras.cabello.lab[0]} · a* ${diag.labMuestras.cabello.lab[1]} · b* ${diag.labMuestras.cabello.lab[2]}
+                            </div>
+                            <div class="border border-black/25 p-3 bg-[#F5F4F0]">
+                                <span class="block font-bold">OJOS</span>
+                                L* ${diag.labMuestras.ojos.lab[0]} · a* ${diag.labMuestras.ojos.lab[1]} · b* ${diag.labMuestras.ojos.lab[2]}
+                            </div>
+                            <div class="border border-black/25 p-3 bg-[#F5F4F0]">
+                                <span class="block font-bold">CEJAS</span>
+                                L* ${diag.labMuestras.cejas.lab[0]} · a* ${diag.labMuestras.cejas.lab[1]} · b* ${diag.labMuestras.cejas.lab[2]}
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h3 class="font-mono-tech text-xs uppercase tracking-[0.2em] font-bold">Tu paleta recomendada (12 tonos):</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+                                ${diag.principal.paleta.map(sw => `
+                                    <div class="border border-black p-2.5 bg-white flex items-center gap-2.5">
+                                        <span class="w-7 h-7 border border-black shrink-0" style="background-color: ${sw.hex};"></span>
+                                        <div class="min-w-0">
+                                            <p class="text-[11px] font-bold truncate text-[#0A0A0A]">${sw.nombre}</p>
+                                            <p class="font-mono-tech text-[10px] uppercase text-[#0A0A0A]">${sw.hex}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LOOKS Y PIEZAS SUGERIDAS DE CASA REBURÚ -->
+                    <div class="space-y-10 pt-4">
+                        <div class="space-y-2">
+                            <span class="bg-[#0A0A0A] text-white font-mono-tech px-3 py-1 text-[11px] tracking-[0.22em] uppercase">
+                                SELECCIÓN PERSONALIZADA SERIE 01
+                            </span>
+                            <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#0A0A0A]">
+                                Prendas de Casa Reburú que armonizan contigo
+                            </h2>
+                        </div>
+
+                        <!-- Top 3 Looks -->
+                        <div class="space-y-4">
+                            <h3 class="font-mono-tech text-xs uppercase tracking-[0.2em] font-bold border-b border-black pb-2">
+                                Top 3 Looks Completos Recomendados
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                ${recs.topLooks.map(item => `
+                                    <article class="border border-black bg-white flex flex-col justify-between">
+                                        <div>
+                                            <div class="relative aspect-[3/4] bg-[#F5F4F0] border-b border-black">
+                                                <button type="button" onclick="openLook('${item.look.id}')" class="block w-full h-full p-0 border-0 bg-transparent cursor-pointer">
+                                                    <img src="${getImageSrc(item.look.slotFrente)}"
+                                                        onerror="handleImageFallback(this, '${item.look.slotFrente}')"
+                                                        alt="${item.look.tituloCompleto}" class="w-full h-full object-cover block">
+                                                </button>
+                                                <span class="absolute top-3 left-3 bg-[#0A0A0A] text-white font-mono-tech px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest">
+                                                    Afinidad ${item.scoreLook}%
+                                                </span>
+                                            </div>
+                                            <div class="p-5 space-y-2">
+                                                <h4 class="font-editorial text-2xl font-semibold">
+                                                    <button type="button" onclick="openLook('${item.look.id}')" class="bg-transparent border-0 p-0 text-left font-editorial text-2xl font-semibold hover:text-[#6E1426] cursor-pointer">${item.look.tituloCompleto}</button>
+                                                </h4>
+                                                <p class="text-xs text-[#0A0A0A] leading-relaxed">${item.frase}</p>
+                                            </div>
+                                        </div>
+                                        <div class="p-5 pt-0">
+                                            <button type="button" onclick="openLook('${item.look.id}')" class="btn-secondary w-full py-3 text-xs uppercase tracking-widest font-semibold">
+                                                Explorar look completo
+                                            </button>
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Top 5 Piezas Individuales (sin duplicar grupoDiseno) -->
+                        <div class="space-y-4 pt-6">
+                            <h3 class="font-mono-tech text-xs uppercase tracking-[0.2em] font-bold border-b border-black pb-2">
+                                Top 5 Piezas Individuales (Sin duplicar diseños)
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                                ${recs.topPiezas.map(item => `
+                                    <article class="border border-black bg-white p-4 flex flex-col justify-between space-y-4">
+                                        <div class="space-y-2.5">
+                                            <button type="button" onclick="openLook('${item.look.id}')" class="block w-full p-0 border border-black/15 aspect-[3/4] bg-[#F5F4F0] overflow-hidden cursor-pointer">
+                                                <img src="${getImageSrc(item.look.slotFrente)}"
+                                                    onerror="handleImageFallback(this, '${item.look.slotFrente}')"
+                                                    alt="${item.pieza.nombre}" class="w-full h-full object-cover block">
+                                            </button>
+                                            <div class="flex items-center justify-between font-mono-tech text-[10px] font-bold uppercase">
+                                                <span class="bg-[#0A0A0A] text-white px-1.5 py-0.5">
+                                                    ${item.pieza.numeroPieza} / ${item.pieza.unidadesEdicion}
+                                                </span>
+                                                <span>${item.compatibilidad}%</span>
+                                            </div>
+                                            <p class="font-mono-tech text-[10px] uppercase tracking-wider font-bold text-[#0A0A0A]">${item.look.tituloCompleto}</p>
+                                            <h4 class="font-editorial text-xl font-semibold leading-tight">${item.pieza.nombre}</h4>
+                                            <p class="text-xs italic text-[#0A0A0A] bg-[#F5F4F0] p-2 border border-black/10">
+                                                ${item.frase}
+                                            </p>
+                                            <p class="font-mono-tech text-sm font-bold text-[#0A0A0A]">${formatCOP(item.pieza.precio)} COP</p>
+                                        </div>
+
+                                        <div class="space-y-2">
+                                            <select id="rec-size-${item.pieza.id}" aria-label="Talla para ${item.pieza.nombre}"
+                                                class="w-full border border-black bg-white px-2.5 py-2 font-mono-tech text-xs font-bold uppercase">
+                                                <option value="">Elegir talla...</option>
+                                                <option value="XS">Talla XS</option>
+                                                <option value="S">Talla S</option>
+                                                <option value="M">Talla M</option>
+                                                <option value="L">Talla L</option>
+                                            </select>
+                                            <button type="button"
+                                                onclick="addToCart('${item.pieza.id}', document.getElementById('rec-size-${item.pieza.id}').value)"
+                                                class="btn-primary w-full py-2.5 text-[11px] uppercase tracking-widest font-semibold">
+                                                Agregar al carrito
+                                            </button>
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function updateColorimetryField(field, value) {
+            colorimetryState[field] = value;
+            colorimetryState.wheelRotationDeg += 30;
+            renderColorimetryView();
+        }
+
+        function rotateColorWheel(deltaDeg) {
+            colorimetryState.wheelRotationDeg += deltaDeg;
+            renderColorimetryView();
+        }
+
+        function aplicarPerfilPreset(piel, subtono, cabello, ojos, cejas) {
+            detenerCamaraColorimetria();
+            colorimetryState.piel = piel;
+            colorimetryState.subtono = subtono;
+            colorimetryState.cabello = cabello;
+            colorimetryState.ojos = ojos;
+            colorimetryState.cejas = cejas;
+            colorimetryState.fotoCapturadaDataUrl = null;
+            colorimetryState.mostrarConfirmacionCamara = false;
+            colorimetryState.confianza = 'Alta';
+            colorimetryState.wheelRotationDeg += 45;
+            renderColorimetryView();
+        }
+
+        function toggleCameraConsent(checked) {
+            colorimetryState.consentimientoCamara = checked;
+            if (!checked) detenerCamaraColorimetria();
+            renderColorimetryView();
+        }
+
+        async function iniciarCamaraColorimetria() {
+            const feedback = document.getElementById('cam-feedback-msg');
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                if (feedback) feedback.textContent = 'Tu navegador no permite acceso a la cámara. Usa los menús de calibración manual.';
+                return;
+            }
+            try {
+                if (feedback) feedback.textContent = 'Solicitando acceso a la cámara...';
+                activeMediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } },
+                    audio: false
+                });
+                colorimetryState.camaraActiva = true;
+                colorimetryState.fotoCapturadaDataUrl = null;
+
+                const videoEl = document.getElementById('colorimetry-video');
+                const avatarEl = document.getElementById('colorimetry-avatar-svg');
+                const btnOpen = document.getElementById('btn-cam-open');
+                const btnCapture = document.getElementById('btn-cam-capture');
+                const btnStop = document.getElementById('btn-cam-stop');
+
+                if (videoEl) {
+                    videoEl.srcObject = activeMediaStream;
+                    videoEl.classList.remove('hidden');
+                }
+                if (avatarEl) avatarEl.classList.add('hidden');
+                if (btnOpen) btnOpen.classList.add('hidden');
+                if (btnCapture) btnCapture.classList.remove('hidden');
+                if (btnStop) btnStop.classList.remove('hidden');
+                if (feedback) feedback.textContent = 'Ubica tu rostro frente a luz natural indirecta y pulsa "Capturar y analizar rostro".';
+            } catch (err) {
+                if (feedback) feedback.textContent = 'Permiso denegado o cámara no disponible. Calibra tus facciones manualmente.';
+            }
+        }
+
+        function capturarYAnalizarRostro() {
+            const videoEl = document.getElementById('colorimetry-video');
+            const canvasEl = document.getElementById('colorimetry-canvas');
+            if (!videoEl || !canvasEl) return;
+
+            const ctx = canvasEl.getContext('2d');
+            ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+
+            const sampleMedianLab = (x0, y0, w, h) => {
+                const imgData = ctx.getImageData(x0, y0, w, h).data;
+                const labs = [];
+                for (let i = 0; i < imgData.length; i += 4) {
+                    const lab = srgbToLab(imgData[i], imgData[i + 1], imgData[i + 2]);
+                    if (lab[0] > 7 && lab[0] < 95) labs.push(lab);
+                }
+                if (!labs.length) return [55, 8, 15];
+                labs.sort((a, b) => a[0] - b[0]);
+                return labs[Math.floor(labs.length / 2)];
+            };
+
+            const labPiel = sampleMedianLab(85, 118, 70, 36);
+            const labCabello = sampleMedianLab(72, 18, 96, 26);
+            const labCejas = sampleMedianLab(76, 86, 88, 12);
+            const labOjos = sampleMedianLab(82, 100, 76, 14);
+
+            colorimetryState.piel = nearestFacialCategory(labPiel, CATEGORIAS_FACIALES.piel).id;
+            colorimetryState.cabello = nearestFacialCategory(labCabello, CATEGORIAS_FACIALES.cabello).id;
+            colorimetryState.cejas = nearestFacialCategory(labCejas, CATEGORIAS_FACIALES.cejas).id;
+            colorimetryState.ojos = nearestFacialCategory(labOjos, CATEGORIAS_FACIALES.ojos).id;
+            colorimetryState.subtono = 'no-se';
+            colorimetryState.fotoCapturadaDataUrl = canvasEl.toDataURL('image/jpeg', 0.9);
+            colorimetryState.mostrarConfirmacionCamara = true;
+            colorimetryState.confianza = (labPiel[0] > 88 || labPiel[0] < 20) ? 'Media' : 'Alta';
+
+            detenerCamaraColorimetria();
+            renderColorimetryView();
+            showToast('Rostro analizado');
+        }
+
+        function detenerCamaraColorimetria() {
+            if (activeMediaStream) {
+                activeMediaStream.getTracks().forEach(track => track.stop());
+                activeMediaStream = null;
+            }
+            colorimetryState.camaraActiva = false;
+        }
+
+        /* =====================================================================
+           10. NAVEGACIÓN POR ESTADO INTERNO (SIN SALTAR ARRIBA NI USAR HASH)
+           ===================================================================== */
+        function navigateToView(viewName, scrollTargetId = null) {
+            appNavState.activeView = viewName;
+            handleRoute(scrollTargetId);
+            const appRoot = document.getElementById('app-root');
+            if (!scrollTargetId && appRoot) {
+                appRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function navigateToSection(sectionId) {
+            appNavState.activeView = 'home';
+            renderHomeView(sectionId);
+        }
+
+        function handleRoute(scrollTargetId = null) {
+            if (appNavState.activeView === 'look') {
+                renderLookDetailView(appNavState.selectedLookId);
+            } else if (appNavState.activeView === 'colorimetria') {
+                renderColorimetryView();
+            } else {
+                renderHomeView(scrollTargetId);
+            }
+        }
+
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function () {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const expanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', String(!expanded));
+            drawer.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const btn = document.getElementById('mobile-menu-toggle');
+            if (drawer) drawer.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderFooterSocials() {
+            const ul = document.getElementById('footer-social-list');
+            if (!ul) return;
+            ul.innerHTML = REDES_CONFIG.map(r => `
+                <li>
+                    <a href="${r.href}" target="_blank" rel="noopener noreferrer"
+                        class="text-white hover:bg-[#6E1426] px-1.5 py-0.5 transition-colors inline-block">
+                        ${r.nombre}
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        window.onload = function () {
+            renderFooterSocials();
+            updateCartBadge();
+            handleRoute();
+            startHeroCarouselTimer();
+        };
+    </script>
+</body>
+</html>
