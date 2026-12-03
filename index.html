@@ -1,5 +1,21 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
+    <style>
+  /* Mostrar fotos verticales completas sin cortar cabezas en el carrusel principal */
+  .hero-slide img,
+  .carousel-slide img,
+  .lookbook-hero img,
+  [class*="slide"] img,
+  [class*="hero"] img {
+    object-fit: contain !important;
+    background-color: #0e0e0e !important;
+  }
+
+  /* Priorizar la parte superior (rostros/cabezas) en las tarjetas y grillas */
+  img {
+    object-position: center 12% !important;
+  }
+</style>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
